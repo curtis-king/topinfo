@@ -59,21 +59,5 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
         </x-primary-button>
-
-        <div class="relative my-6">
-            <div class="absolute inset-0 flex items-center">
-                <div class="w-full border-t border-gray-200"></div>
-            </div>
-            <div class="relative flex justify-center text-sm">
-                <span class="px-4 bg-white text-gray-500">ou</span>
-            </div>
-        </div>
-
-        <p class="text-center text-sm text-gray-500">
-            Pas encore de compte?
-            <a href="{{ route('register') }}" class="font-semibold text-brand-blue hover:text-brand-blue-dark transition-colors ml-1">
-                Créer un compte
-            </a>
-        </p>
     </form>
 </x-guest-layout>

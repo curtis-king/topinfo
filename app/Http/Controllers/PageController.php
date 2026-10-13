@@ -8,6 +8,8 @@ use App\Models\projects as ProjectsModel;
 use App\Models\Partenaires as PartenairesModel;
 use App\Models\produits as ProduitsModel;
 use App\Models\Galerie;
+use App\Models\Video;
+use App\Models\ClientSfec;
 
 class PageController extends Controller
 {
@@ -28,5 +30,13 @@ class PageController extends Controller
             'produits',
             'galeries'
         ));
+    }
+
+    public function sfec()
+    {
+        $videos = Video::published()->get();
+        $clients = ClientSfec::published()->get();
+
+        return view('sfec', compact('videos', 'clients'));
     }
 }

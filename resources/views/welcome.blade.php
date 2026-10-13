@@ -65,10 +65,11 @@
   .bn-wrap{
     /* ───── RÉGLAGES ───── */
     --bn-max: 1500px;   /* largeur max */
-    --bn-h: 400px;      /* hauteur desktop */
+    --bn-h: 340px;      /* hauteur desktop */
     /* ──────────────────── */
 
     position:relative; overflow:hidden;
+    padding:0; /* annule le padding générique des <section> */
     width:100%; max-width:var(--bn-max); margin:0 auto;
     min-height:var(--bn-h);
     border-radius:20px; border:1px solid #d5e4f7;
@@ -104,8 +105,10 @@
     padding:.35rem .95rem .35rem .6rem; border-radius:40px;
     font-family:'Space Grotesk',sans-serif; font-weight:800;
     font-size:clamp(.68rem,.85vw,.78rem); letter-spacing:.04em; white-space:nowrap;
+    text-decoration:none; transition:background .2s;
   }
-  .bn-pill svg{ width:20px; height:20px; flex:0 0 20px; }
+  .bn-pill:hover{ background:#1E7A3C; }
+  .bn-pill svg{ width:18px; height:18px; flex:0 0 18px; }
 
   .bn-list{ list-style:none; margin:.6rem 0 0; padding:0 0 0 .3rem; position:relative; }
   .bn-list::before{ content:''; position:absolute; left:0; top:6px; bottom:6px; width:2px; background:#12408C; opacity:.35; }
@@ -116,10 +119,12 @@
   .bn-ic-circle svg{ width:18px; height:18px; }
   .bn-item h4{ font-family:'Space Grotesk',sans-serif; font-size:clamp(.75rem,.9vw,.85rem); font-weight:800; color:#12408C; margin:0; line-height:1.2; }
   .bn-item p{ margin:.1rem 0 0; font-size:clamp(.68rem,.8vw,.75rem); color:#3b4a63; line-height:1.3; }
+  .bn-item a{ text-decoration:none; color:inherit; }
+  .bn-item a:hover h4{ color:#1E7A3C; }
 
   /* ── CENTRE ── */
   .bn-center{ border-left:2px solid #c9d8ef; padding-left:clamp(.9rem,1.8vw,2rem); }
-  .bn-logo-m{ display:none; }
+  .bn-prods-m{ display:none; }
   .bn-title{
     font-family:'Space Grotesk',sans-serif; font-weight:900;
     font-size:clamp(1.2rem,2.4vw,2.3rem); line-height:1.05;
@@ -172,8 +177,7 @@
   /* ── VISUEL ── */
   .bn-visual{ position:relative; align-self:stretch; display:flex; align-items:flex-end; justify-content:center; }
   .bn-visual::before{ content:''; position:absolute; left:-22px; top:-1.6rem; bottom:-1.6rem; width:90px; border-left:9px solid #1E7A3C; border-radius:100% 0 0 100%/50% 0 0 50%; }
-  .bn-visual img{ position:relative; z-index:2; max-width:100%; max-height:340px; object-fit:contain; display:block; }
-  .bn-visual-ph{ width:100%; min-height:220px; border:2px dashed #8fbde8; border-radius:16px; display:flex; align-items:center; justify-content:center; color:#5b87b8; font-size:.75rem; text-align:center; padding:.6rem; }
+  .bn-visual img{ position:relative; z-index:2; width:auto; height:auto; max-width:100%; max-height:300px; object-fit:contain; display:block; }
 
   /* ══ TABLETTE ══ */
   @media (max-width:1024px){
@@ -192,7 +196,8 @@
     }
     .bn-left{ display:none; }              /* colonne services masquée */
     .bn-center{ border-left:none; padding-left:0; }
-    .bn-logo-m{ display:block; width:150px; height:auto; margin:0 auto .9rem; }
+    .bn-prods-m{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; margin:1rem 0 0; text-decoration:none; }
+    .bn-prods-m span{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:.78rem; color:#12408C; background:#fff; border:1px solid #c9d8ef; padding:.3rem .75rem; border-radius:999px; }
     .bn-title{ font-size:clamp(1.35rem,6.2vw,2rem); }
     .bn-sub{ font-size:clamp(.95rem,4vw,1.15rem); }
     .bn-underline{ margin:0 auto; }
@@ -210,7 +215,6 @@
     .bn-visual{ order:-1; }
     .bn-visual::before{ display:none; }
     .bn-visual img{ max-height:200px; margin:0 auto; }
-    .bn-visual-ph{ min-height:130px; }
   }
 
 
@@ -406,6 +410,7 @@
     <li><a href="#accueil" class="active">Accueil</a></li>
     <li><a href="#apropos">À Propos</a></li>
     <li><a href="#services">Services</a></li>
+    <li><a href="{{ route('sfec') }}">SFEC</a></li>
     @if($projects->count())
     <li><a href="#projets">Projets</a></li>
     @endif
@@ -430,6 +435,7 @@
     <a href="#accueil">Accueil</a>
     <a href="#apropos">À Propos</a>
     <a href="#services">Services</a>
+    <a href="{{ route('sfec') }}">SFEC</a>
     @if($projects->count())<a href="#projets">Projets</a>@endif
     @if($partenaires->count())<a href="#partenaires">Partenaires</a>@endif
     @if($produits->count())<a href="#produits">Produits</a>@endif
@@ -457,41 +463,47 @@
         <img src="{{ asset('images/logo-topinfo.png') }}" alt="TOP INFO">
       </div>
       <div>
-        <div class="bn-pill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="3.2"/>
-            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008.6 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.28 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.28 1.65 1.65 0 0010 2.77V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.72 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        <a href="{{ route('sfec') }}#solutions" class="bn-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
           </svg>
-          NOS SERVICES
-        </div>
+          NOS SOLUTIONS SFEC
+        </a>
 
         <ul class="bn-list">
           <li class="bn-item">
             <div class="bn-ic-circle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-                <path d="M6.5 17a4 4 0 01-.6-7.96A5.5 5.5 0 0117 8.3 3.85 3.85 0 0116.5 17"/>
-                <circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>
-                <circle cx="6" cy="21" r="1.3" fill="currentColor" stroke="none"/>
-                <circle cx="18" cy="21" r="1.3" fill="currentColor" stroke="none"/>
-                <path d="M11 19.6l-4 1M13 19.6l4 1"/>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/>
               </svg>
             </div>
-            <div>
-              <h4>Intégration API SFEC</h4>
-              <p>à votre système de caisse ou ERP</p>
-            </div>
+            <a href="{{ route('sfec') }}#solutions">
+              <h4>Factura</h4>
+              <p>Application de facturation certifiée</p>
+            </a>
           </li>
           <li class="bn-item">
             <div class="bn-ic-circle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2.5" y="4" width="19" height="13" rx="2"/>
-                <path d="M8 20h8M12 17v3M9.5 8.5L7.5 10.5l2 2M14.5 8.5l2 2-2 2"/>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 7H5a2 2 0 00-2 2v6a2 2 0 002 2h4M15 7h4a2 2 0 012 2v6a2 2 0 01-2 2h-4M8 12h8"/>
               </svg>
             </div>
-            <div>
-              <h4>Conception de solutions</h4>
-              <p>de facturation sur mesure</p>
+            <a href="{{ route('sfec') }}#solutions">
+              <h4>T-Connector</h4>
+              <p>Votre ERP connecté au SFEC</p>
+            </a>
+          </li>
+          <li class="bn-item">
+            <div class="bn-ic-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>
+              </svg>
             </div>
+            <a href="{{ route('sfec') }}#solutions">
+              <h4>Terminaux TPE</h4>
+              <p>Paiement par carte, homologués</p>
+            </a>
           </li>
         </ul>
       </div>
@@ -499,14 +511,17 @@
 
     {{-- ─── CENTRE ─── --}}
     <div class="bn-center">
-      <img class="bn-logo-m" src="{{ asset('images/logo-topinfo.png') }}" alt="TOP INFO">
-
       <h2 class="bn-title">
         FACTURATION ÉLECTRONIQUE
-        <span class="bn-green">CERTIFIÉE SFEC :</span>
+        <span class="bn-green">CERTIFIÉE SFEC</span>
       </h2>
       <p class="bn-sub">Mettez votre entreprise en conformité</p>
       <div class="bn-underline"></div>
+
+      {{-- Solutions en version compacte (mobile uniquement, la colonne gauche y est masquée) --}}
+      <a href="{{ route('sfec') }}#solutions" class="bn-prods-m">
+        <span>Factura</span><span>T-Connector</span><span>Terminaux TPE</span>
+      </a>
 
       <div class="bn-benef-head"><span>VOS BÉNÉFICES</span><i></i></div>
 
@@ -561,7 +576,7 @@
           <b>CONTACTEZ-NOUS POUR UN AUDIT GRATUIT</b>
         </a>
 
-        <a href="#formulaire-audit" class="bn-cta-alt">
+        <a href="{{ route('sfec') }}#audit" class="bn-cta-alt">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
             <path d="M14 2v6h6M8 13h8M8 17h5"/>
@@ -573,8 +588,7 @@
 
     {{-- ─── DROITE : personnage ─── --}}
     <div class="bn-visual">
-      {{-- 👉 <img src="{{ asset('images/personnage-sfec.png') }}" alt="Facturation électronique SFEC"> --}}
-      <div class="bn-visual-ph"><img src="{{ asset('images/personnage-sfec.png') }}" alt="Facturation électronique SFEC"></div>
+      <img src="{{ asset('images/personnage-sfec-500.png') }}" alt="Commerçant utilisant un terminal de facturation certifiée SFEC" width="500" height="500">
     </div>
 
   </div>
@@ -641,7 +655,7 @@
       <h4>Appelez-nous</h4>
       <p>Disponibles pour vous</p>
       <a href="tel:+242061062323">Brazzaville: +242 06 106 23 23</a>
-      <a href="tel:+242064313506">Pointe-Noire: +242 06 105 23 23</a>
+      <a href="tel:+242061052323">Pointe-Noire: +242 06 105 23 23</a>
     </div>
     <div class="info-card reveal">
       <div class="info-card-icon">🕐</div>
@@ -917,6 +931,7 @@
         <li><a href="#accueil">Accueil</a></li>
         <li><a href="#apropos">À Propos</a></li>
         <li><a href="#services">Services</a></li>
+        <li><a href="{{ route('sfec') }}">SFEC</a></li>
         @if($projects->count())<li><a href="#projets">Projets</a></li>@endif
         @if($produits->count())<li><a href="#produits">Produits</a></li>@endif
         @if($actualities->count())<li><a href="#actualities">Actualités</a></li>@endif
@@ -989,5 +1004,6 @@
     }
   });
 </script>
+@include('partials.stats-tracker')
 </body>
 </html>

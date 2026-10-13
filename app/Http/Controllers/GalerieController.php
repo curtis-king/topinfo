@@ -25,7 +25,7 @@ class GalerieController extends Controller
         $data = $request->validate([
             'title'       => 'required|string|max:255',
             'description' => 'nullable|string',
-            'cover_image'  => 'required|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'cover_image'  => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         $data['cover_image'] = ImageStorage::store($request->file('cover_image'), 'galerie');
@@ -49,7 +49,7 @@ class GalerieController extends Controller
         $data = $request->validate([
             'title'       => 'required|string|max:255',
             'description' => 'nullable|string',
-            'cover_image'  => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'cover_image'  => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         if ($request->hasFile('cover_image')) {

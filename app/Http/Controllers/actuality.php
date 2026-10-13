@@ -28,7 +28,7 @@ class actuality extends Controller
             'content' => 'required|string',
             'publication_date' => 'required|date',
             'description' => 'required|string',
-            'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         if ($request->hasFile('image_path')) {
@@ -63,7 +63,7 @@ class actuality extends Controller
             'content' => 'required|string',
             'publication_date' => 'required|date',
             'description' => 'required|string',
-            'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'image_path' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         if ($request->hasFile('image_path')) {

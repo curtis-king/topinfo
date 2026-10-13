@@ -25,7 +25,7 @@ class services extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
-            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         if ($request->hasFile('icon')) {
@@ -58,7 +58,7 @@ class services extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
-            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         if ($request->hasFile('icon')) {

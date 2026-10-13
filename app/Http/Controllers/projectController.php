@@ -30,7 +30,7 @@ class projectController extends Controller
             'description' => 'required|string',
             'details' => 'nullable|string',
             'service_id' => 'required|exists:services,id',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         if ($request->hasFile('image')) {
@@ -66,7 +66,7 @@ class projectController extends Controller
             'description' => 'required|string',
             'details' => 'nullable|string',
             'service_id' => 'required|exists:services,id',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ]);
 
         if ($request->hasFile('image')) {

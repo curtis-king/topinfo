@@ -128,9 +128,26 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                @php $stats = \App\Http\Controllers\StatsController::summary(7); @endphp
                 <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-lg font-bold text-gray-900">Aperçu rapide</h3>
-                    <span class="text-xs text-gray-400">Dernières activités</span>
+                    <h3 class="text-lg font-bold text-gray-900">Visites du site</h3>
+                    <a href="{{ route('stats.index') }}" class="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1">
+                        Toutes les statistiques
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                    @foreach([
+                        ['Aujourd\'hui', $stats['visitsToday']],
+                        ['7 derniers jours', $stats['visits']],
+                        ['Pages vues (7 j)', $stats['pageViews']],
+                        ['Demandes d\'audit (7 j)', $stats['events']['audit_whatsapp'] ?? 0],
+                    ] as [$label, $value])
+                        <div class="p-3 rounded-xl bg-gray-50">
+                            <p class="text-xs text-gray-500">{{ $label }}</p>
+                            <p class="text-3xl font-bold text-gray-900 mt-1">{{ $value }}</p>
+                        </div>
+                    @endforeach
                 </div>
                 <div class="space-y-4">
                     <div class="flex items-center gap-4 p-3 rounded-xl bg-gray-50 hover:bg-blue-50 transition-colors">
@@ -140,7 +157,7 @@
                             </svg>
                         </div>
                         <div class="flex-1">
-                            <p class="text-sm font-medium text-gray-900">Bienvenue sur {{ config('app.name') }}</p>
+                            <p class="text-sm font-medium text-gray-900">Bienvenue sur le back-office TOP INFO</p>
                             <p class="text-xs text-gray-500">Vous êtes connecté en tant que {{ Auth::user()->name }}</p>
                         </div>
                     </div>

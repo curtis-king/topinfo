@@ -43,10 +43,10 @@
                         </div>
 
                         <div>
-                            <label for="icon" class="block text-sm font-medium text-gray-700 mb-1.5">Icône (image PNG/JPG/SVG)</label>
+                            <label for="icon" class="block text-sm font-medium text-gray-700 mb-1.5">Icône (image PNG/JPG/WEBP)</label>
                             <input type="file" name="icon" id="icon" accept="image/*"
                                 class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-blue-500 transition-colors @error('icon') border-red-500 @enderror">
-                            <p class="mt-1.5 text-xs text-gray-400">Formats acceptés : PNG, JPG, SVG, WEBP — max 5 Mo.</p>
+                            <p class="mt-1.5 text-xs text-gray-400">Formats acceptés : PNG, JPG, WEBP — max 5 Mo.</p>
                             @error('icon')
                                 <p class="mt-1.5 text-xs text-red-500">{{ $message }}</p>
                             @enderror

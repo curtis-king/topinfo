@@ -42,7 +42,7 @@
                                         </svg>
                                         <div>
                                             <p class="text-sm font-medium text-gray-600">Cliquez pour ajouter un logo</p>
-                                            <p class="text-xs text-gray-400">PNG, JPG, SVG (max. 2 Mo)</p>
+                                            <p class="text-xs text-gray-400">PNG, JPG, WEBP (max. 2 Mo)</p>
                                         </div>
                                     </div>
                                     <input type="file" name="logo" id="logo" accept="image/*" class="hidden" onchange="document.getElementById('logo-preview').classList.remove('hidden'); document.getElementById('logo-preview').src = window.URL.createObjectURL(this.files[0])" required>

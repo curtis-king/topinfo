@@ -13,6 +13,10 @@
                 {{ __('Tableau de bord') }}
             </x-sidebar-link>
 
+            <x-sidebar-link :href="route('stats.index')" :active="request()->routeIs('stats.*')" icon="stats">
+                {{ __('Statistiques') }}
+            </x-sidebar-link>
+
             <x-sidebar-link :href="route('projects.index')" :active="request()->routeIs('projects.*')" icon="projects">
                 {{ __('Projets') }}
             </x-sidebar-link>
@@ -31,6 +35,14 @@
 
             <x-sidebar-link :href="route('galerie.index')" :active="request()->routeIs('galerie.*')" icon="galerie">
                 {{ __('Galerie') }}
+            </x-sidebar-link>
+
+            <x-sidebar-link :href="route('videos.index')" :active="request()->routeIs('videos.*')" icon="videos">
+                {{ __('Vidéos') }}
+            </x-sidebar-link>
+
+            <x-sidebar-link :href="route('clients-sfec.index')" :active="request()->routeIs('clients-sfec.*')" icon="clients">
+                {{ __('Clients SFEC') }}
             </x-sidebar-link>
         </div>
 
