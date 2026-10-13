@@ -24,3 +24,4 @@ class Galerie extends Model
         return Attribute::get(fn () => ImageStorage::url($this->cover_image));
     }
 }
+

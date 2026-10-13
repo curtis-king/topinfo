@@ -53,7 +53,173 @@
     .nav-burger { display: none; background: none; border: none; cursor: pointer; padding: .4rem; }
     .nav-burger span { display: block; width: 22px; height: 2px; background: #0A1F6E; margin: 4px 0; border-radius: 2px; transition: all .3s; }
 
+
+
+
+
+
+
+ .bn-section{ padding:1rem 1rem 0; background:#f8faff; }
+  .bn-section{ padding:1rem; background:#f8faff; }
+
+  .bn-wrap{
+    /* ───── RÉGLAGES ───── */
+    --bn-max: 1500px;   /* largeur max */
+    --bn-h: 400px;      /* hauteur desktop */
+    /* ──────────────────── */
+
+    position:relative; overflow:hidden;
+    width:100%; max-width:var(--bn-max); margin:0 auto;
+    min-height:var(--bn-h);
+    border-radius:20px; border:1px solid #d5e4f7;
+    box-shadow:0 18px 45px rgba(18,64,140,.15);
+    background:
+      radial-gradient(900px 500px at 88% 20%, rgba(96,165,250,.28) 0%, rgba(96,165,250,0) 60%),
+      radial-gradient(600px 400px at 100% 90%, rgba(37,99,235,.22) 0%, rgba(37,99,235,0) 65%),
+      linear-gradient(100deg,#fff 0%,#fff 38%,#f3f9ff 55%,#dcefff 78%,#bfe2fb 100%);
+    font-family:'Inter',sans-serif;
+  }
+  .bn-wrap::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:5px;
+    background:linear-gradient(90deg,#12408C 0%,#1E7A3C 100%);
+  }
+
+  .bn-inner{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:clamp(170px,15vw,230px) minmax(0,1fr) clamp(180px,18vw,300px);
+    gap:clamp(.8rem,1.6vw,1.8rem);
+    align-items:center;
+    padding:clamp(1rem,1.8vw,1.6rem) clamp(1rem,2vw,1.8rem);
+  }
+  .bn-inner > *{ min-width:0; }
+
+  /* ── GAUCHE ── */
+  .bn-left{ display:flex; flex-direction:column; gap:.8rem; }
+  .bn-logo{ display:flex; justify-content:center; }
+  .bn-logo img{ width:clamp(130px,11vw,180px); height:auto; }
+
+  .bn-pill{
+    display:inline-flex; align-items:center; gap:.45rem;
+    background:#12408C; color:#fff;
+    padding:.35rem .95rem .35rem .6rem; border-radius:40px;
+    font-family:'Space Grotesk',sans-serif; font-weight:800;
+    font-size:clamp(.68rem,.85vw,.78rem); letter-spacing:.04em; white-space:nowrap;
+  }
+  .bn-pill svg{ width:20px; height:20px; flex:0 0 20px; }
+
+  .bn-list{ list-style:none; margin:.6rem 0 0; padding:0 0 0 .3rem; position:relative; }
+  .bn-list::before{ content:''; position:absolute; left:0; top:6px; bottom:6px; width:2px; background:#12408C; opacity:.35; }
+  .bn-item{ display:flex; gap:.55rem; align-items:center; padding:.5rem 0; position:relative; }
+  .bn-item + .bn-item{ border-top:1px solid #dbe6f7; }
+  .bn-item::before{ content:''; position:absolute; left:-4px; top:50%; transform:translateY(-50%); width:8px; height:8px; border-radius:50%; background:#1E9E4A; }
+  .bn-ic-circle{ flex:0 0 32px; width:32px; height:32px; border-radius:50%; background:#12408C; color:#fff; margin-left:.45rem; display:flex; align-items:center; justify-content:center; }
+  .bn-ic-circle svg{ width:18px; height:18px; }
+  .bn-item h4{ font-family:'Space Grotesk',sans-serif; font-size:clamp(.75rem,.9vw,.85rem); font-weight:800; color:#12408C; margin:0; line-height:1.2; }
+  .bn-item p{ margin:.1rem 0 0; font-size:clamp(.68rem,.8vw,.75rem); color:#3b4a63; line-height:1.3; }
+
+  /* ── CENTRE ── */
+  .bn-center{ border-left:2px solid #c9d8ef; padding-left:clamp(.9rem,1.8vw,2rem); }
+  .bn-logo-m{ display:none; }
+  .bn-title{
+    font-family:'Space Grotesk',sans-serif; font-weight:900;
+    font-size:clamp(1.2rem,2.4vw,2.3rem); line-height:1.05;
+    color:#12408C; margin:0; letter-spacing:-.01em;
+    overflow-wrap:break-word; hyphens:auto;
+  }
+  .bn-title .bn-green{ color:#1E7A3C; display:block; }
+  .bn-sub{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:clamp(.85rem,1.2vw,1.15rem); color:#1e293b; margin:.3rem 0 .4rem; }
+  .bn-underline{ width:110px; height:3px; border-radius:3px; background:#1E7A3C; }
+
+  .bn-benef-head{ display:flex; align-items:center; gap:.8rem; margin:1rem 0 .7rem; }
+  .bn-benef-head span{ font-family:'Space Grotesk',sans-serif; font-weight:800; color:#12408C; letter-spacing:.06em; font-size:clamp(.72rem,.9vw,.85rem); white-space:nowrap; }
+  .bn-benef-head i{ flex:1; height:2px; background:#c9d8ef; display:block; }
+
+  .bn-benefs{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(.6rem,1.2vw,1.1rem); }
+  .bn-benef{ display:flex; gap:.55rem; align-items:flex-start; padding-left:.9rem; min-width:0; }
+  .bn-benef + .bn-benef{ border-left:1px solid #c9d8ef; }
+  .bn-benef:first-child{ padding-left:0; }
+  .bn-bic{ flex:0 0 30px; color:#1E7A3C; }
+  .bn-bic svg{ width:30px; height:30px; }
+  .bn-benef h5{ font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:clamp(.68rem,.82vw,.76rem); color:#12408C; margin:0 0 .2rem; line-height:1.2; text-transform:uppercase; }
+  .bn-benef p{ margin:0; font-size:clamp(.65rem,.8vw,.73rem); color:#475569; line-height:1.4; }
+
+  /* ── BOUTONS ── */
+  .bn-cta-row{ display:flex; justify-content:center; align-items:center; gap:.7rem; margin-top:1rem; flex-wrap:wrap; }
+  .bn-cta{
+    display:inline-flex; align-items:center; gap:.6rem;
+    background:linear-gradient(135deg,#25A455 0%,#177B3B 100%);
+    color:#fff; text-decoration:none;
+    padding:.35rem 1.3rem .35rem .35rem; border-radius:60px;
+    box-shadow:0 7px 18px rgba(23,123,59,.32); transition:transform .2s;
+  }
+  .bn-cta:hover{ transform:translateY(-2px); }
+  .bn-phone{ width:34px; height:34px; flex:0 0 34px; border-radius:50%; background:#fff; color:#177B3B; display:flex; align-items:center; justify-content:center; }
+  .bn-phone svg{ width:19px; height:19px; }
+  .bn-cta b{ font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:clamp(.72rem,.95vw,.88rem); line-height:1.15; }
+
+  .bn-cta-alt{
+    display:inline-flex; align-items:center; gap:.5rem;
+    background:linear-gradient(135deg,#1A4FA8 0%,#0A1F6E 100%);
+    color:#fff; text-decoration:none;
+    padding:.6rem 1.3rem; border-radius:60px;
+    font-family:'Space Grotesk',sans-serif; font-weight:800;
+    font-size:clamp(.72rem,.95vw,.88rem);
+    box-shadow:0 7px 18px rgba(18,64,140,.3); transition:transform .2s;
+  }
+  .bn-cta-alt:hover{ transform:translateY(-2px); }
+  .bn-cta-alt svg{ width:18px; height:18px; flex:0 0 18px; }
+
+  /* ── VISUEL ── */
+  .bn-visual{ position:relative; align-self:stretch; display:flex; align-items:flex-end; justify-content:center; }
+  .bn-visual::before{ content:''; position:absolute; left:-22px; top:-1.6rem; bottom:-1.6rem; width:90px; border-left:9px solid #1E7A3C; border-radius:100% 0 0 100%/50% 0 0 50%; }
+  .bn-visual img{ position:relative; z-index:2; max-width:100%; max-height:340px; object-fit:contain; display:block; }
+  .bn-visual-ph{ width:100%; min-height:220px; border:2px dashed #8fbde8; border-radius:16px; display:flex; align-items:center; justify-content:center; color:#5b87b8; font-size:.75rem; text-align:center; padding:.6rem; }
+
+  /* ══ TABLETTE ══ */
+  @media (max-width:1024px){
+    .bn-wrap{ --bn-h:340px; }
+    .bn-inner{ grid-template-columns:150px minmax(0,1fr) 170px; }
+    .bn-visual::before{ display:none; }
+  }
+
+  /* ══ MOBILE : hauteur libre, plus aucun décalage ══ */
+  @media (max-width:820px){
+    .bn-section{ padding:.7rem; }
+    .bn-wrap{ min-height:0; border-radius:16px; }
+    .bn-inner{
+      grid-template-columns:minmax(0,1fr);
+      gap:1.1rem; padding:1.4rem 1.1rem 1.8rem; text-align:center;
+    }
+    .bn-left{ display:none; }              /* colonne services masquée */
+    .bn-center{ border-left:none; padding-left:0; }
+    .bn-logo-m{ display:block; width:150px; height:auto; margin:0 auto .9rem; }
+    .bn-title{ font-size:clamp(1.35rem,6.2vw,2rem); }
+    .bn-sub{ font-size:clamp(.95rem,4vw,1.15rem); }
+    .bn-underline{ margin:0 auto; }
+    .bn-benef-head{ justify-content:center; margin:1.3rem 0 .9rem; }
+    .bn-benef-head span{ font-size:.8rem; }
+    .bn-benefs{ grid-template-columns:minmax(0,1fr); gap:0; text-align:left; max-width:360px; margin:0 auto; }
+    .bn-benef{ padding:.8rem 0; border-left:none !important; align-items:center; }
+    .bn-benef + .bn-benef{ border-top:1px solid #c9d8ef; }
+    .bn-benef h5{ font-size:.8rem; }
+    .bn-benef p{ font-size:.76rem; }
+    .bn-cta-row{ flex-direction:column; gap:.6rem; margin-top:1.4rem; }
+    .bn-cta, .bn-cta-alt{ width:100%; max-width:320px; justify-content:center; }
+    .bn-cta b{ font-size:.85rem; }
+    .bn-cta-alt{ font-size:.85rem; }
+    .bn-visual{ order:-1; }
+    .bn-visual::before{ display:none; }
+    .bn-visual img{ max-height:200px; margin:0 auto; }
+    .bn-visual-ph{ min-height:130px; }
+  }
+
+
+
     /* ── HERO ── */
+    
+     
+    
+    
     .hero { position: relative; overflow: hidden; min-height: 560px; background: var(--blue-deep); }
     .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; }
     .slide.active { opacity: 1; }
@@ -256,13 +422,7 @@
     <li><a href="#actualities">Actualités</a></li>
     @endif
   </ul>
-  @if(Route::has('login'))
-    @auth
-      <a href="{{ url('/dashboard') }}" class="nav-cta">⚙ Dashboard</a>
-    @else
-      <a href="{{ route('login') }}" class="nav-cta">Connexion</a>
-    @endauth
-  @endif
+ 
   <button class="nav-burger" id="burger" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -286,6 +446,142 @@
 </nav>
 
 {{-- ══════════ HERO SLIDER ══════════ --}}
+
+ <div class="bn-section">
+<section class="bn-wrap">
+  <div class="bn-inner">
+
+    {{-- ─── GAUCHE ─── --}}
+    <div class="bn-left">
+      <div class="bn-logo">
+        <img src="{{ asset('images/logo-topinfo.png') }}" alt="TOP INFO">
+      </div>
+      <div>
+        <div class="bn-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008.6 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.28 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.28 1.65 1.65 0 0010 2.77V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.72 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+          NOS SERVICES
+        </div>
+
+        <ul class="bn-list">
+          <li class="bn-item">
+            <div class="bn-ic-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M6.5 17a4 4 0 01-.6-7.96A5.5 5.5 0 0117 8.3 3.85 3.85 0 0116.5 17"/>
+                <circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/>
+                <circle cx="6" cy="21" r="1.3" fill="currentColor" stroke="none"/>
+                <circle cx="18" cy="21" r="1.3" fill="currentColor" stroke="none"/>
+                <path d="M11 19.6l-4 1M13 19.6l4 1"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Intégration API SFEC</h4>
+              <p>à votre système de caisse ou ERP</p>
+            </div>
+          </li>
+          <li class="bn-item">
+            <div class="bn-ic-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="13" rx="2"/>
+                <path d="M8 20h8M12 17v3M9.5 8.5L7.5 10.5l2 2M14.5 8.5l2 2-2 2"/>
+              </svg>
+            </div>
+            <div>
+              <h4>Conception de solutions</h4>
+              <p>de facturation sur mesure</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    {{-- ─── CENTRE ─── --}}
+    <div class="bn-center">
+      <img class="bn-logo-m" src="{{ asset('images/logo-topinfo.png') }}" alt="TOP INFO">
+
+      <h2 class="bn-title">
+        FACTURATION ÉLECTRONIQUE
+        <span class="bn-green">CERTIFIÉE SFEC :</span>
+      </h2>
+      <p class="bn-sub">Mettez votre entreprise en conformité</p>
+      <div class="bn-underline"></div>
+
+      <div class="bn-benef-head"><span>VOS BÉNÉFICES</span><i></i></div>
+
+      <div class="bn-benefs">
+        <div class="bn-benef">
+          <div class="bn-bic">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 4l16 6v13c0 10-6.8 18.4-16 21-9.2-2.6-16-11-16-21V10l16-6z"/>
+              <path d="M16.5 24.5l5.5 5.5 10-11"/>
+            </svg>
+          </div>
+          <div>
+            <h5>Conformité légale</h5>
+            <p>Respectez les exigences fiscales en vigueur en République du Congo.</p>
+          </div>
+        </div>
+        <div class="bn-benef">
+          <div class="bn-bic">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M42 24a18 18 0 11-8-15"/>
+              <path d="M15 24.5l7 7 15-16"/>
+            </svg>
+          </div>
+          <div>
+            <h5>Certification en temps réel</h5>
+            <p>Vos factures sont certifiées instantanément par le système SFEC.</p>
+          </div>
+        </div>
+        <div class="bn-benef">
+          <div class="bn-bic">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+              <rect x="9" y="21" width="30" height="22" rx="4" fill="currentColor" stroke="none"/>
+              <path d="M16 21v-6a8 8 0 1116 0v6" stroke-linecap="round"/>
+              <circle cx="24" cy="30" r="2.6" fill="#fff" stroke="none"/>
+              <path d="M24 32v4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h5>Sécurisation des transactions</h5>
+            <p>Sécurisez vos données et garantissez l'intégrité de vos opérations.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bn-cta-row">
+        <a href="tel:+242061062323" class="bn-cta">
+          <span class="bn-phone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/>
+            </svg>
+          </span>
+          <b>CONTACTEZ-NOUS POUR UN AUDIT GRATUIT</b>
+        </a>
+
+        <a href="#formulaire-audit" class="bn-cta-alt">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+            <path d="M14 2v6h6M8 13h8M8 17h5"/>
+          </svg>
+          Formulaire d'audit
+        </a>
+      </div>
+    </div>
+
+    {{-- ─── DROITE : personnage ─── --}}
+    <div class="bn-visual">
+      {{-- 👉 <img src="{{ asset('images/personnage-sfec.png') }}" alt="Facturation électronique SFEC"> --}}
+      <div class="bn-visual-ph"><img src="{{ asset('images/personnage-sfec.png') }}" alt="Facturation électronique SFEC"></div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+
 <section class="hero" id="accueil">
   <div id="hero-container">
     <div class="slide active" id="slide-0">
@@ -358,7 +654,7 @@
       <div class="info-card-icon">📍</div>
       <h4>Localisation</h4>
       <p>Brazzaville, République du Congo</p>
-      <span class="info-highlight">Brazzaville: 57, Avenue des 3 martyrs, rond-point Koulounda<br> Pointe-Noire: Mpita, Derrière la BRALICO</span>
+      <span class="info-highlight">Brazzaville: 57, Avenue des 3 martyrs, rond-point Koulounda<br> Pointe-Noire: Mpita, Derrière la BRASSERIE</span>
     </div>
   </div>
 </div>
@@ -637,11 +933,11 @@
     <div>
       <h4>Contact</h4>
       <ul>
-        <li><span>📍 Brazzaville, Congo</span></li>
-        <li><span>📞 +242 06 869 00 09</span></li>
-        <li><span>📞 06 431 35 06</span></li>
+
+        <li><span>📞 Brazzaville: +242 06 106 23 23 </span></li>
+        <li><span>📞 Pointe-Noire:06 105 23 23</span></li>
         <li><span>🕐 Lun–Ven 8H00–16H00</span></li>
-        <li><span>🕐 Samedi 9H00–12H00</span></li>
+       
       </ul>
     </div>
   </div>

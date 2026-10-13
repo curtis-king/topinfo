@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\services as ServicesModel;
 use App\Models\actuality as ActualityModel;
 use App\Models\projects as ProjectsModel;
-use App\Models\partenaires as PartenairesModel;
+use App\Models\Partenaires as PartenairesModel;
 use App\Models\produits as ProduitsModel;
 use App\Models\Galerie;
 
