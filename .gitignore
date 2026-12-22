@@ -14,7 +14,7 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# /public/build est versionné : le serveur ne peut pas compiler (npm run build avant chaque commit)
 /public/fonts-manifest.dev.json
 /public/hot
 /public/storage

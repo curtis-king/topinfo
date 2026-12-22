@@ -1,100 +1,3 @@
-@php
-  /*
-   * Page SFEC — informations issues de https://sfec.gouv.cg (vérifiées le 06/10/2026).
-   * À METTRE À JOUR si l'administration modifie le calendrier ou les textes.
-   */
-
-  // ⚠️ À CONFIRMER : numéro WhatsApp qui reçoit les demandes d'audit (format international, sans + ni espaces).
-  $waNumber   = '242061062323';
-
-  $tz         = new DateTimeZone('Africa/Brazzaville');
-  $now        = new DateTimeImmutable('now', $tz);
-  $dateUttpe  = new DateTimeImmutable('2026-12-01 00:00:00', $tz);
-  $dateUgeUme = new DateTimeImmutable('2026-08-01 00:00:00', $tz);
-  $uttpePassed = $now >= $dateUttpe;
-  $joursRestants = $uttpePassed ? 0 : (int) $now->diff($dateUttpe)->days;
-
-  $categories = [
-    [
-      'code' => 'UGE', 'nom' => 'Grandes entreprises',
-      'profil' => 'Entreprises majeures du tissu économique national, réalisant les chiffres d\'affaires les plus élevés.',
-      'date' => $dateUgeUme, 'label' => '1er août 2026',
-      'canaux' => ['API Intégration', 'TCC', 'TCC Serveur'],
-    ],
-    [
-      'code' => 'UME', 'nom' => 'Moyennes entreprises',
-      'profil' => 'PME en croissance et acteurs sectoriels structurés, dotés d\'une gestion comptable interne.',
-      'date' => $dateUgeUme, 'label' => '1er août 2026',
-      'canaux' => ['e-Facture web', 'TFC'],
-    ],
-    [
-      'code' => 'UTTPE', 'nom' => 'Très petites entreprises',
-      'profil' => 'Micro-entreprises, commerçants, artisans et prestataires de services locaux.',
-      'date' => $dateUttpe, 'label' => '1er décembre 2026',
-      'canaux' => ['e-Facture web', 'Application mobile'],
-    ],
-  ];
-
-  // Offres TOP INFO
-  $svg = fn ($d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'.$d.'</svg>';
-  $produits = [
-    [
-      'nom' => 'Factura', 'vedette' => true, 'badge' => 'Notre application',
-      'accroche' => 'L\'application de facturation certifiée SFEC',
-      'pour' => 'Entreprises et commerces sans logiciel de facturation.',
-      'desc' => 'Avec Factura, vous gérez toute votre facturation dans une application web, et chaque facture est certifiée par le SFEC.',
-      'points' => [
-        'Factures et avoirs certifiés SFEC',
-        'Gestion des clients et du catalogue produits',
-        'Rapports et suivi de votre activité',
-        'En ligne ou installée en local, selon votre choix',
-      ],
-      'compat' => [],
-      'cta' => 'Demander une démo',
-      'icone' => $svg('<path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/>'),
-    ],
-    [
-      'nom' => 'T-Connector', 'vedette' => false, 'badge' => null,
-      'accroche' => 'Le pont entre votre ERP et le SFEC',
-      'pour' => 'Entreprises qui disposent déjà d\'un ERP.',
-      'desc' => 'T-Connector relie votre ERP à la plateforme SFEC pour certifier vos factures : vous gardez votre logiciel et vos habitudes.',
-      'points' => ['Vous conservez votre ERP actuel', 'Certification automatique, sans double saisie'],
-      'compat' => ['SAP', 'Sage', 'Odoo'],
-      'cta' => 'Connecter mon ERP',
-      'icone' => $svg('<path d="M9 7H5a2 2 0 00-2 2v6a2 2 0 002 2h4M15 7h4a2 2 0 012 2v6a2 2 0 01-2 2h-4M8 12h8"/>'),
-    ],
-    [
-      'nom' => 'Terminaux TPE', 'vedette' => false, 'badge' => 'Homologués SFEC',
-      'accroche' => 'Terminaux de paiement homologués SFEC',
-      'pour' => 'Commerces, boutiques et points de vente.',
-      'desc' => 'Des terminaux de paiement par carte homologués SFEC : vous encaissez vos clients et restez en conformité sur vos points de vente.',
-      'points' => ['Homologués SFEC', 'Paiement par carte bancaire', 'Un seul interlocuteur pour le matériel et la conformité'],
-      'compat' => [],
-      'cta' => 'Demander un devis',
-      'icone' => $svg('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>'),
-    ],
-    [
-      'nom' => 'Applications sur mesure', 'vedette' => false, 'badge' => null, 'compat' => [],
-      'accroche' => 'Votre application, avec l\'intégration SFEC',
-      'pour' => 'Entreprises aux besoins spécifiques ou aux gros volumes.',
-      'desc' => 'Nous développons l\'application dont votre métier a besoin, avec la certification SFEC intégrée dès la conception.',
-      'points' => ['Conçue pour votre métier', 'Intégration SFEC incluse'],
-      'cta' => 'Parler de mon projet',
-      'icone' => $svg('<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>'),
-    ],
-  ];
-
-  $textes = [
-    ['ref' => 'Directive CEMAC n°0120/25-UEAC-822-CM-42', 'desc' => 'Impose la facturation électronique certifiée à tous les États membres de la CEMAC.', 'url' => null],
-    ['ref' => 'Loi n°47-2024 du 30 décembre 2024 (LF 2025)', 'desc' => 'Étend le cadre légal (CGI) et définit les sanctions applicables.', 'url' => null],
-    ['ref' => 'Loi n°42-2025 du 31 décembre 2025 (LF 2026)', 'desc' => 'Mesures d\'incitation et avantages fiscaux pour les entreprises utilisant le SFEC.', 'url' => null],
-    ['ref' => 'Décret n°2026-101 du 31 mars 2026', 'desc' => 'Mise en application : facture certifiée obligatoire, affichage, plateforme e-Facture.', 'url' => 'https://sfec.gouv.cg/docs/decret-sfec-2026-101.pdf'],
-    ['ref' => 'Arrêté n°1518', 'desc' => 'Homologation des terminaux et logiciels ERP.', 'url' => 'https://sfec.gouv.cg/docs/arrete-1518-homologation-terminaux-logiciels-erp.pdf'],
-    ['ref' => 'Arrêté n°1519', 'desc' => 'Exigences de conformité fiscale des terminaux et logiciels.', 'url' => 'https://sfec.gouv.cg/docs/arrete-1519-exigences-conformite-fiscale-terminaux-logiciels.pdf'],
-    ['ref' => 'Arrêté n°1520', 'desc' => 'Avantages fiscaux pour les entreprises.', 'url' => 'https://sfec.gouv.cg/docs/arrete-1520-avantages-fiscaux-entreprises.pdf'],
-    ['ref' => 'Arrêté n°1521', 'desc' => 'Tarifs d\'homologation et d\'agrément.', 'url' => 'https://sfec.gouv.cg/docs/arrete-1521-tarifs-homologation-agrement.pdf'],
-  ];
-@endphp
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -103,9 +6,16 @@
   <meta name="description" content="Facturation électronique certifiée SFEC au Congo : qui est concerné, échéances, obligations, risques et accompagnement par TOP INFO pour vous mettre en conformité.">
   <title>Facturation électronique SFEC au Congo – TOP INFO</title>
   <link rel="icon" type="image/png" href="{{ asset('images/logo-topinfo.png') }}">
+  @include('partials.seo', ['seoTitle' => 'Facturation électronique SFEC au Congo – TOP INFO', 'seoDescription' => "La facture certifiée SFEC est obligatoire. TOP INFO vous accompagne de l'audit jusqu'à l'homologation.", 'seoImage' => 'images/opt/og-sfec.jpg'])
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () { if (!window.__tiReady) document.documentElement.classList.remove('js'); }, 3000);
+  </script>
+  {{-- Styles et comportements communs (navigation, pied de page, fêtes…). Les styles propres à la page suivent. --}}
+  @vite(['resources/css/site.css', 'resources/js/site.js'])
   <style>
     :root {
       --blue-deep:   #0A1F6E;
@@ -121,23 +31,6 @@
     h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; }
     a { color: inherit; }
 
-    /* ── NAV (identique à l'accueil) ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e0eaff; padding: .75rem 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-logo { display: flex; align-items: center; text-decoration: none; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { text-decoration: none; font-size: .88rem; font-weight: 500; color: #64748b; transition: color .2s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--blue-bright); font-weight: 600; }
-    .nav-burger { display: none; background: none; border: none; cursor: pointer; padding: .4rem; }
-    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--blue-deep); margin: 4px 0; border-radius: 2px; }
-    .mobile-nav { display: none; flex-direction: column; gap: .5rem; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; border-bottom: 1px solid #e0eaff; padding: 1rem 2rem; z-index: 99; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
-    .mobile-nav.open { display: flex; }
-    .mobile-nav a { text-decoration: none; font-size: .9rem; font-weight: 500; color: #64748b; padding: .5rem 0; border-bottom: 1px solid #f1f5f9; }
-
     /* ── COMMUN ── */
     section { padding: 5rem 2rem; }
     .container { max-width: 1140px; margin: 0 auto; }
@@ -152,8 +45,6 @@
     .btn-primary:hover { transform: translateY(-2px); }
     .btn-outline { display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 1.8rem; border: 2px solid rgba(255,255,255,.55); color: #fff; border-radius: 14px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: .92rem; transition: background .2s; }
     .btn-outline:hover { background: rgba(255,255,255,.1); }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
-    .reveal.visible { opacity: 1; transform: none; }
 
     /* ── 1. HERO ── */
     .s-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 60%, #1d5bd8 100%); color: #fff; padding: 5rem 2rem 6rem; }
@@ -350,17 +241,6 @@
     .form .note { font-size: .74rem; color: #94a3b8; margin-top: .8rem; text-align: center; line-height: 1.5; }
 
     /* ── FOOTER ── */
-    footer { background: var(--blue-deep); color: #c7d6f7; padding: 3.5rem 2rem 2rem; }
-    .footer-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 2.5rem; }
-    .footer-brand p { font-size: .85rem; color: #93b4e0; margin-top: .8rem; line-height: 1.7; }
-    footer h4 { color: #fff; font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 1rem; }
-    footer ul { list-style: none; }
-    footer ul li { margin-bottom: .5rem; }
-    footer ul li a, footer ul li span { color: #93b4e0; text-decoration: none; font-size: .85rem; }
-    footer ul li a:hover { color: #fff; }
-    .disclaimer { max-width: 1140px; margin: 2.5rem auto 0; padding: 1rem 1.2rem; border-radius: 12px; background: rgba(255,255,255,.06); font-size: .76rem; color: #93b4e0; line-height: 1.6; }
-    .disclaimer a { color: #fff; }
-    .footer-bottom { max-width: 1140px; margin: 1.5rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-size: .78rem; color: #6b8bb5; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 1024px) {
@@ -373,46 +253,33 @@
     @media (max-width: 768px) {
       section { padding: 3.5rem 1rem; }
       .s-hero { padding: 3.5rem 1rem 4rem; }
-      nav { padding: .75rem 1rem; }
-      .nav-links { display: none; }
-      .nav-burger { display: block; }
       .flow { grid-template-columns: 1fr; }
       .flow-arrow { justify-content: center; transform: rotate(90deg); }
       .cl-grid { grid-template-columns: repeat(2, 1fr); }
       .oblig-grid, .cat-grid, .prod-grid, .vid-grid, .modes, .steps, .docs, .official, .f-row { grid-template-columns: 1fr; }
-      .footer-grid { grid-template-columns: 1fr; }
       .form { padding: 1.5rem 1.2rem; }
     }
   </style>
+  {{-- Améliorations propres à la page SFEC (essai du 20/12/2026) — pour revenir en arrière : retirer cette ligne. --}}
+  @vite(['resources/css/sfec.css', 'resources/js/sfec.js'])
 </head>
 <body>
 
-{{-- ══════════ NAV ══════════ --}}
-<nav style="position:relative">
-  <a href="{{ url('/') }}" class="nav-logo">
-    <img src="{{ asset('images/logo-topinfo.png') }}" alt="TOP INFO" style="height:48px;width:auto;object-fit:contain;">
-  </a>
-  <ul class="nav-links">
-    <li><a href="{{ url('/') }}">Accueil</a></li>
-    <li><a href="{{ url('/') }}#apropos">À Propos</a></li>
-    <li><a href="{{ url('/') }}#services">Services</a></li>
-    <li><a href="{{ route('sfec') }}" class="active">SFEC</a></li>
-    <li><a href="#audit">Audit gratuit</a></li>
-  </ul>
-  <button class="nav-burger" id="burger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="mobile-nav" id="mobile-nav">
-    <a href="{{ url('/') }}">Accueil</a>
-    <a href="{{ url('/') }}#apropos">À Propos</a>
-    <a href="{{ url('/') }}#services">Services</a>
-    <a href="{{ route('sfec') }}">SFEC</a>
-    <a href="#audit">Audit gratuit</a>
-  </div>
-</nav>
 
-{{-- ══════════ 1. EN-TÊTE ══════════ --}}
-<section class="s-hero">
+@php
+  $navLinks = collect([
+    ['href' => url('/'),              'label' => 'Accueil'],
+    ['href' => url('/').'#apropos',   'label' => 'À propos'],
+    ['href' => url('/').'#services',  'label' => 'Services'],
+    ['href' => route('sfec'),         'label' => 'SFEC', 'sfec' => true, 'current' => true],
+    ['href' => '#audit',              'label' => 'Audit gratuit'],
+  ]);
+  extract(require resource_path('views/partials/icons.php'));
+@endphp
+@include('partials.site-header')
+
+
+<section class="s-hero" id="contenu">
   <div class="s-hero-inner">
     <div>
       <span class="s-tag"><i></i> Facturation électronique certifiée</span>
@@ -428,36 +295,56 @@
       </div>
     </div>
 
-    <div class="countdown">
-      @if(! $uttpePassed)
-        <h3>Très petites entreprises (UTTPE)</h3>
-        <div class="cd-date">Obligation au 1er décembre 2026</div>
-        <div class="cd-grid" id="cd" data-target="{{ $dateUttpe->format(DATE_ATOM) }}">
-          <div class="cd-box"><b id="cd-d">{{ $joursRestants }}</b><small>jours</small></div>
-          <div class="cd-box"><b id="cd-h">–</b><small>heures</small></div>
-          <div class="cd-box"><b id="cd-m">–</b><small>min</small></div>
-          <div class="cd-box"><b id="cd-s">–</b><small>sec</small></div>
+    {{-- Animation « facture certifiée » (décorative) --}}
+    <div class="inv-scene" data-inv>
+      <div class="inv" aria-hidden="true">
+        <div class="inv-head">
+          <span class="inv-title">Facture</span>
+          <span class="inv-no">N° ·····</span>
         </div>
-        <p>Grandes et moyennes entreprises (UGE, UME) : obligation en vigueur depuis le 1er août 2026.</p>
-      @else
-        <h3>Calendrier SFEC</h3>
-        <p class="cd-done">Le SFEC est obligatoire pour toutes les catégories d'entreprises depuis le 1er décembre 2026.</p>
-      @endif
+        <div class="inv-lines">
+          <span style="--w:78%;--i:0"></span><span style="--w:62%;--i:1"></span><span style="--w:70%;--i:2"></span><span style="--w:48%;--i:3"></span>
+        </div>
+        <div class="inv-total"><span>Total TTC</span><i></i></div>
+        <div class="inv-foot">
+          <svg class="inv-qr" viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM9 0h2v2H9zM12 1h1v3h-1zM8 3h3v1H8zM9 5h1v3H9zM11 6h2v2h-2zM8 9h2v1H8zM0 9h3v1H0zM4 8h2v2H4zM11 9h3v2h-3zM15 8h2v1h-2zM18 9h3v2h-3zM9 12h2v3H9zM12 13h3v1h-3zM16 12h2v2h-2zM19 13h2v3h-2zM8 17h3v1H8zM12 16h1v5h-1zM14 15h2v2h-2zM17 17h2v1h-2zM9 19h2v2H9zM15 19h3v2h-3zM20 18h1v3h-1z"/></svg>
+          <span class="inv-qr-label">QR code<br>de vérification</span>
+        </div>
+        <div class="inv-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Certifiée SFEC</div>
+      </div>
+      <span class="inv-chip inv-chip--1" aria-hidden="true"><i></i>Transmise à la DGID</span>
+      <span class="inv-chip inv-chip--2" aria-hidden="true"><i></i>Certifiée en temps réel</span>
+      <p class="inv-caption"><i></i>Le SFEC est obligatoire pour toutes les catégories d'entreprises depuis le 1er décembre 2026.</p>
     </div>
   </div>
+  <svg class="s-hero-arc" viewBox="0 0 420 420" aria-hidden="true"><circle cx="210" cy="210" r="190" pathLength="100"/></svg>
 </section>
 
-{{-- ══════════ 2. C'EST QUOI ══════════ --}}
+{{-- Logos des clients SFEC, juste sous le hero (gérés dans le back-office : Clients SFEC) --}}
+@if($clients->isNotEmpty())
+<div class="sfec-trust" data-reveal>
+  <p>{{ $clients->count() }} {{ $clients->count() > 1 ? 'entreprises ont déjà réalisé' : 'entreprise a déjà réalisé' }} leur intégration SFEC avec TOP INFO.</p>
+  <a href="#clients" class="sfec-trust-logos" aria-label="Voir nos références SFEC">
+    @foreach($clients as $client)
+      @if($client->logo_url)
+        <img src="{{ $client->logo_url }}" alt="{{ $client->name }}" loading="lazy">
+      @endif
+    @endforeach
+  </a>
+</div>
+@endif
+
+
 <section id="quoi">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading" data-reveal>
       <span class="label">Comprendre</span>
       <h2>C'est quoi le SFEC&nbsp;?</h2>
       <div class="bar"></div>
       <p>Le système national qui permet la génération, la transmission et la certification des factures de manière électronique, pour garantir leur authenticité et leur traçabilité fiscale.</p>
     </div>
 
-    <div class="flow reveal">
+    <div class="flow" data-reveal data-flow>
       <div class="flow-step">
         <div class="flow-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
         <h3>1. Vous facturez</h3>
@@ -477,17 +364,17 @@
       </div>
     </div>
 
-    <h3 class="oblig-head reveal">Ce que le décret impose aux entreprises</h3>
+    <h3 class="oblig-head" data-reveal>Ce que le décret impose aux entreprises</h3>
     <div class="oblig-grid">
-      <div class="oblig reveal">
+      <div class="oblig" data-reveal>
         <h4>Émettre et remettre</h4>
         <p>Générer une facture électronique certifiée pour chaque transaction et la remettre systématiquement au client.</p>
       </div>
-      <div class="oblig reveal">
+      <div class="oblig" data-reveal>
         <h4>Utiliser un système homologué</h4>
         <p>Facturer avec un terminal ou un logiciel homologué, ou à défaut via la plateforme e-Facture, sur tous les lieux de vente.</p>
       </div>
-      <div class="oblig reveal">
+      <div class="oblig" data-reveal>
         <h4>Afficher et informer</h4>
         <p>Afficher « Exigez votre facture électronique certifiée » et signaler tout changement à l'administration sous 3 jours.</p>
       </div>
@@ -495,10 +382,10 @@
   </div>
 </section>
 
-{{-- ══════════ 3. SUIS-JE CONCERNÉ ══════════ --}}
+
 <section id="concerne">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading" data-reveal>
       <span class="label">Calendrier</span>
       <h2>Suis-je concerné&nbsp;?</h2>
       <div class="bar"></div>
@@ -506,31 +393,54 @@
     </div>
 
     <div class="cat-grid">
-      @foreach($categories as $cat)
-        @php $live = $now >= $cat['date']; @endphp
-        <div class="cat reveal">
-          <div class="cat-code">{{ $cat['code'] }}</div>
-          <h3>{{ $cat['nom'] }}</h3>
-          <p>{{ $cat['profil'] }}</p>
+                      <div class="cat" data-reveal>
+          <div class="cat-code">UGE</div>
+          <h3>Grandes entreprises</h3>
+          <p>Entreprises majeures du tissu économique national, réalisant les chiffres d&#039;affaires les plus élevés.</p>
           <div class="chips">
             <small>Canaux recommandés</small>
-            @foreach($cat['canaux'] as $canal)<span class="chip">{{ $canal }}</span>@endforeach
-          </div>
-          <div class="cat-date {{ $live ? 'live' : '' }}">
-            <em>{{ $live ? 'Obligatoire depuis le' : 'Obligatoire à partir du' }}</em>
-            <b>{{ $cat['label'] }}</b>
+            <span class="chip">API Intégration</span><span class="chip">TCC</span><span class="chip">TCC Serveur</span>          </div>
+          <div class="cat-date live" data-since="2026-08-01">
+            <span class="live-badge" hidden><i></i><span>En vigueur</span></span>
+            <em>Obligatoire depuis le</em>
+            <b>1er août 2026</b>
           </div>
         </div>
-      @endforeach
-    </div>
+                      <div class="cat" data-reveal>
+          <div class="cat-code">UME</div>
+          <h3>Moyennes entreprises</h3>
+          <p>PME en croissance et acteurs sectoriels structurés, dotés d&#039;une gestion comptable interne.</p>
+          <div class="chips">
+            <small>Canaux recommandés</small>
+            <span class="chip">e-Facture web</span><span class="chip">TFC</span>          </div>
+          <div class="cat-date live" data-since="2026-08-01">
+            <span class="live-badge" hidden><i></i><span>En vigueur</span></span>
+            <em>Obligatoire depuis le</em>
+            <b>1er août 2026</b>
+          </div>
+        </div>
+                      <div class="cat" data-reveal>
+          <div class="cat-code">UTTPE</div>
+          <h3>Très petites entreprises</h3>
+          <p>Micro-entreprises, commerçants, artisans et prestataires de services locaux.</p>
+          <div class="chips">
+            <small>Canaux recommandés</small>
+            <span class="chip">e-Facture web</span><span class="chip">Application mobile</span>          </div>
+          <div class="cat-date live" data-since="2026-12-01">
+            <span class="live-badge" hidden><i></i><span>En vigueur</span></span>
+            <em>Obligatoire depuis le</em>
+            <b>1er décembre 2026</b>
+          </div>
+        </div>
+          </div>
     <p class="source">Votre catégorie (UGE, UME, UTTPE) est celle de votre centre des impôts.</p>
   </div>
 </section>
 
-{{-- ══════════ 4. RISQUES ══════════ --}}
+
 <section id="risques">
   <div class="container risk-wrap">
-    <div class="risk-intro reveal">
+    <div class="risk-intro" data-reveal>
       <span class="label" style="color:#dc2626">Attention</span>
       <h2>Ce que vous risquez sans facture certifiée</h2>
       <p>Le SFEC ne concerne pas seulement vos factures de vente. Selon l'article 2 du décret, tout agent économique est tenu de <strong>délivrer ou de se faire délivrer</strong> une facture électronique certifiée : vos achats sont aussi concernés.</p>
@@ -538,21 +448,21 @@
         « En acceptant une facture non certifiée, vous vous exposez à un double risque financier et fiscal majeur : la perte de la déductibilité et une amende. »      </div>
     </div>
     <div class="risk-list">
-      <div class="risk reveal">
+      <div class="risk" data-reveal>
         <div class="risk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
         <div>
           <h4>TVA non déductible</h4>
           <p>Une facture non certifiée reçue d'un fournisseur UME après le 1er août 2026 n'est pas déductible.</p>
         </div>
       </div>
-      <div class="risk reveal">
+      <div class="risk" data-reveal>
         <div class="risk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1.1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/></svg></div>
         <div>
           <h4>Amendes et sanctions</h4>
           <p>Les sanctions sont celles prévues par les textes fiscaux, définies notamment par la loi de finances 2025 (loi n°47-2024).</p>
         </div>
       </div>
-      <div class="risk reveal">
+      <div class="risk" data-reveal>
         <div class="risk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 8l5 5M22 8l-5 5"/></svg></div>
         <div>
           <h4>Des clients qui refusent vos factures</h4>
@@ -563,43 +473,109 @@
   </div>
 </section>
 
-{{-- ══════════ 5. NOS SOLUTIONS ══════════ --}}
+
 <section id="solutions">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading" data-reveal>
       <span class="label">TOP INFO</span>
       <h2>Nos solutions SFEC</h2>
       <div class="bar"></div>
       <p>Sans logiciel, avec un ERP ou sur un point de vente : TOP INFO a une solution pour vous mettre en conformité.</p>
     </div>
 
-    <div class="prod-grid">
-      @foreach($produits as $p)
-        <article class="prod reveal {{ $p['vedette'] ? 'prod-star' : '' }}" @if($p['badge']) data-badge="{{ $p['badge'] }}" @endif>
-          <div class="prod-top">
-            <div class="sol-ic">{!! $p['icone'] !!}</div>
-            <div>
-              <h3>{{ $p['nom'] }}</h3>
-              <p class="prod-tag">{{ $p['accroche'] }}</p>
-            </div>
-          </div>
-          <p class="prod-for"><b>Pour qui&nbsp;?</b> {{ $p['pour'] }}</p>
-          <p class="prod-desc">{{ $p['desc'] }}</p>
-          <ul class="prod-list">
-            @foreach($p['points'] as $pt)<li>{{ $pt }}</li>@endforeach
-          </ul>
-          @if($p['compat'])
-            <div class="prod-compat">
-              <small>Compatible avec</small>
-              @foreach($p['compat'] as $erp)<span>{{ $erp }}</span>@endforeach
-            </div>
-          @endif
-          <a href="#audit" class="prod-cta" data-produit="{{ $p['nom'] }}">{{ $p['cta'] }} →</a>
-        </article>
-      @endforeach
+    {{-- Petit guide « Quelle solution pour moi ? » --}}
+    <div class="guide" data-guide data-reveal>
+      <div class="guide-head">
+        <span class="guide-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></span>
+        <div>
+          <h3>Quelle solution pour moi&nbsp;?</h3>
+          <p>Répondez à deux questions, nous vous indiquons la solution adaptée.</p>
+        </div>
+      </div>
+      <div class="guide-q" data-q="erp">
+        <p>Avez-vous déjà un logiciel de gestion ou un ERP&nbsp;?</p>
+        <div class="guide-opts" role="group" aria-label="Avez-vous déjà un logiciel de gestion ou un ERP ?">
+          <button type="button" data-a="oui">Oui</button><button type="button" data-a="non">Non</button>
+        </div>
+      </div>
+      <div class="guide-q" data-q="pdv" hidden>
+        <p>Vendez-vous sur un point de vente (boutique, caisse)&nbsp;?</p>
+        <div class="guide-opts" role="group" aria-label="Vendez-vous sur un point de vente ?">
+          <button type="button" data-a="oui">Oui</button><button type="button" data-a="non">Non</button>
+        </div>
+      </div>
+      <div class="guide-result" aria-live="polite" hidden>
+        <p><span>Notre recommandation&nbsp;:</span> <b data-guide-name></b></p>
+        <div class="guide-actions">
+          <a href="#" class="guide-see" data-guide-see>Voir la solution →</a>
+          <button type="button" class="guide-reset" data-guide-reset>Recommencer</button>
+        </div>
+      </div>
     </div>
 
-    <div class="included reveal">
+    <div class="prod-grid">
+              <article class="prod prod-star" data-reveal data-sol="factura" id="sol-factura"  data-badge="Notre application" >
+          <div class="prod-top">
+            <div class="sol-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 13l2 2 4-4"/></svg></div>
+            <div>
+              <h3>Factura</h3>
+              <p class="prod-tag">L&#039;application de facturation certifiée SFEC</p>
+            </div>
+          </div>
+          <p class="prod-for"><b>Pour qui&nbsp;?</b> Entreprises et commerces sans logiciel de facturation.</p>
+          <p class="prod-desc">Avec Factura, vous gérez toute votre facturation dans une application web, et chaque facture est certifiée par le SFEC.</p>
+          <ul class="prod-list">
+            <li>Factures et avoirs certifiés SFEC</li><li>Gestion des clients et du catalogue produits</li><li>Rapports et suivi de votre activité</li><li>En ligne ou installée en local, selon votre choix</li>          </ul>
+                    <a href="#audit" class="prod-cta" data-produit="Factura">Demander une démo →</a>
+        </article>
+              <article class="prod" data-reveal data-sol="tconnector" id="sol-tconnector" >
+          <div class="prod-top">
+            <div class="sol-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H5a2 2 0 00-2 2v6a2 2 0 002 2h4M15 7h4a2 2 0 012 2v6a2 2 0 01-2 2h-4M8 12h8"/></svg></div>
+            <div>
+              <h3>T-Connector</h3>
+              <p class="prod-tag">Le pont entre votre ERP et le SFEC</p>
+            </div>
+          </div>
+          <p class="prod-for"><b>Pour qui&nbsp;?</b> Entreprises qui disposent déjà d&#039;un ERP.</p>
+          <p class="prod-desc">T-Connector relie votre ERP à la plateforme SFEC pour certifier vos factures : vous gardez votre logiciel et vos habitudes.</p>
+          <ul class="prod-list">
+            <li>Vous conservez votre ERP actuel</li><li>Certification automatique, sans double saisie</li>          </ul>
+                      <div class="prod-compat">
+              <small>Compatible avec</small>
+              <span>SAP</span><span>Sage</span><span>Odoo</span>            </div>
+                    <a href="#audit" class="prod-cta" data-produit="T-Connector">Connecter mon ERP →</a>
+        </article>
+              <article class="prod" data-reveal data-sol="tpe" id="sol-tpe"  data-badge="Homologués SFEC" >
+          <div class="prod-top">
+            <div class="sol-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></div>
+            <div>
+              <h3>Terminaux TPE</h3>
+              <p class="prod-tag">Terminaux de paiement homologués SFEC</p>
+            </div>
+          </div>
+          <p class="prod-for"><b>Pour qui&nbsp;?</b> Commerces, boutiques et points de vente.</p>
+          <p class="prod-desc">Des terminaux de paiement par carte homologués SFEC : vous encaissez vos clients et restez en conformité sur vos points de vente.</p>
+          <ul class="prod-list">
+            <li>Homologués SFEC</li><li>Paiement par carte bancaire</li><li>Un seul interlocuteur pour le matériel et la conformité</li>          </ul>
+                    <a href="#audit" class="prod-cta" data-produit="Terminaux TPE">Demander un devis →</a>
+        </article>
+              <article class="prod" data-reveal data-sol="mesure" id="sol-mesure" >
+          <div class="prod-top">
+            <div class="sol-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+            <div>
+              <h3>Applications sur mesure</h3>
+              <p class="prod-tag">Votre application, avec l&#039;intégration SFEC</p>
+            </div>
+          </div>
+          <p class="prod-for"><b>Pour qui&nbsp;?</b> Entreprises aux besoins spécifiques ou aux gros volumes.</p>
+          <p class="prod-desc">Nous développons l&#039;application dont votre métier a besoin, avec la certification SFEC intégrée dès la conception.</p>
+          <ul class="prod-list">
+            <li>Conçue pour votre métier</li><li>Intégration SFEC incluse</li>          </ul>
+                    <a href="#audit" class="prod-cta" data-produit="Applications sur mesure">Parler de mon projet →</a>
+        </article>
+          </div>
+
+    <div class="included" data-reveal>
       <div class="sol-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></div>
       <div>
         <h4>Avec chaque solution : l'accompagnement TOP INFO</h4>
@@ -607,37 +583,37 @@
       </div>
     </div>
 
-    <div class="modes-head reveal">
+    <div class="modes-head" data-reveal>
       <h3>Quel mode de connexion pour votre entreprise&nbsp;?</h3>
       <p>Le SFEC propose plusieurs canaux. Nous vous aidons à choisir selon votre volume de factures et vos outils.</p>
     </div>
     <div class="modes">
-      <div class="mode reveal">
+      <div class="mode" data-reveal>
         <h4>e-Facture web</h4>
         <p>Plateforme en ligne : vous saisissez vos factures depuis un navigateur. Idéal pour démarrer avec peu de factures.</p>
         <small>UME · UTTPE</small>
       </div>
-      <div class="mode reveal">
+      <div class="mode" data-reveal>
         <h4>Application mobile</h4>
         <p>Facturez depuis votre smartphone, sans ordinateur. Adapté aux commerçants et artisans.</p>
         <small>UTTPE</small>
       </div>
-      <div class="mode reveal">
+      <div class="mode" data-reveal>
         <h4>TFC – Terminal de Facturation Certifiée</h4>
         <p>Un terminal homologué pour vos points de vente, adapté aux commerces sans équipement informatique. <strong>TOP INFO fournit des terminaux homologués.</strong></p>
         <small>UME</small>
       </div>
-      <div class="mode reveal">
+      <div class="mode" data-reveal>
         <h4>TCC</h4>
         <p>Terminal certifié qui se raccorde à votre système de facturation existant.</p>
         <small>UGE</small>
       </div>
-      <div class="mode reveal">
+      <div class="mode" data-reveal>
         <h4>TCC Serveur</h4>
         <p>Certification centralisée sur serveur, pour les entreprises à plusieurs sites ou à fort volume.</p>
         <small>UGE</small>
       </div>
-      <div class="mode reveal">
+      <div class="mode" data-reveal>
         <h4>API Intégration</h4>
         <p>Connexion directe de votre ERP (SAP, Sage, Odoo…) au SFEC : la certification est automatique. C'est ce que fait <strong>T-Connector</strong>.</p>
         <small>UGE</small>
@@ -646,12 +622,12 @@
   </div>
 </section>
 
-{{-- ══════════ 5b. ILS NOUS FONT CONFIANCE (géré dans le back-office) ══════════ --}}
+
 @if($clients->isNotEmpty())
 @php $parSolution = $clients->countBy('solution'); @endphp
 <section id="clients">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading" data-reveal>
       <span class="label">Références</span>
       <h2>Ils nous font confiance</h2>
       <div class="bar"></div>
@@ -659,7 +635,8 @@
     </div>
 
     @if($parSolution->count() > 1)
-      <div class="cl-filters reveal" role="group" aria-label="Filtrer par solution">
+      <div class="cl-filters" data-reveal role="group" aria-label="Filtrer par solution">
+        <span class="cl-pill" aria-hidden="true"></span>
         <button type="button" class="cl-filter active" data-filter="">Toutes<small>{{ $clients->count() }}</small></button>
         @foreach(\App\Models\ClientSfec::SOLUTIONS as $sol)
           @if($parSolution->has($sol))
@@ -671,7 +648,7 @@
 
     <div class="cl-grid">
       @foreach($clients as $client)
-        <article class="cl reveal" data-solution="{{ $client->solution }}">
+        <article class="cl" data-reveal data-solution="{{ $client->solution }}">
           <div class="cl-logo">
             @if($client->logo_url)
               <img src="{{ $client->logo_url }}" alt="Logo {{ $client->name }}" loading="lazy">
@@ -689,36 +666,36 @@
 </section>
 @endif
 
-{{-- ══════════ 6. ÉTAPES ══════════ --}}
+
 <section id="etapes">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading" data-reveal>
       <span class="label">Méthode</span>
       <h2>Comment ça se passe avec TOP INFO</h2>
       <div class="bar"></div>
       <p>L'adhésion au SFEC suit 4 étapes officielles. À chacune, nous faisons le travail technique à votre place.</p>
     </div>
 
-    <div class="steps">
-      <div class="step reveal">
+    <div class="steps" data-steps>
+      <div class="step" data-reveal>
         <div class="step-num">1</div>
         <h4>Prise de contact</h4>
         <p class="off">Prise de contact avec l'équipe SFEC.</p>
         <p class="us"><b>TOP INFO</b>Audit gratuit : nous identifions votre catégorie, le bon mode de connexion et préparons votre dossier (NIU, RCCM, coordonnées).</p>
       </div>
-      <div class="step reveal">
+      <div class="step" data-reveal>
         <div class="step-num">2</div>
         <h4>Ouverture du compte</h4>
         <p class="off">L'équipe SFEC ouvre votre compte.</p>
         <p class="us"><b>TOP INFO</b>Nous vous assistons dans les démarches et la configuration de votre profil d'entreprise.</p>
       </div>
-      <div class="step reveal">
+      <div class="step" data-reveal>
         <div class="step-num">3</div>
         <h4>Tests</h4>
         <p class="off">Connexion et tests dans l'environnement de test.</p>
         <p class="us"><b>TOP INFO</b>Nous réalisons l'intégration de votre caisse ou ERP et menons tous les tests.</p>
       </div>
-      <div class="step reveal">
+      <div class="step" data-reveal>
         <div class="step-num">4</div>
         <h4>Homologation</h4>
         <p class="off">Homologation et passage en production par la DGID.</p>
@@ -726,27 +703,28 @@
       </div>
     </div>
 
-    <div class="free reveal">
+    <div class="free" data-reveal>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
       <span>Bon à savoir : l'accès à la plateforme e-Facture, l'inscription en ligne et la procédure d'homologation sont <strong>entièrement gratuits</strong>.</span>
     </div>
   </div>
 </section>
 
-{{-- ══════════ 7. VIDÉOS (gérées dans le back-office) ══════════ --}}
+
 @if($videos->isNotEmpty())
 <section id="videos">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading" data-reveal>
       <span class="label">En images</span>
       <h2>Vidéos et démonstrations</h2>
       <div class="bar"></div>
       <p>Découvrez le SFEC et nos solutions en action.</p>
     </div>
 
-    <div class="vid-grid">
+    {{-- Une seule vidéo : grande carte mise en avant (texte à côté) --}}
+    <div class="vid-grid {{ $videos->count() === 1 ? 'is-single' : '' }}">
       @foreach($videos as $video)
-        <article class="vid reveal">
+        <article class="vid" data-reveal>
           <div class="vid-media">
             @if($video->source === 'fichier')
               @if($video->file_url)
@@ -765,8 +743,10 @@
             @endif
           </div>
           <div class="vid-body">
+            <span class="vid-kicker">Vidéo</span>
             <h3>{{ $video->title }}</h3>
             @if($video->description)<p>{{ $video->description }}</p>@endif
+            <a href="#audit" class="vid-cta">Demander un audit gratuit →</a>
           </div>
         </article>
       @endforeach
@@ -775,10 +755,10 @@
 </section>
 @endif
 
-{{-- ══════════ 8. TEXTES OFFICIELS ══════════ --}}
+
 <section id="textes">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading" data-reveal>
       <span class="label">Réglementation</span>
       <h2>Les textes officiels</h2>
       <div class="bar"></div>
@@ -786,33 +766,71 @@
     </div>
 
     <div class="docs">
-      @foreach($textes as $t)
-        @if($t['url'])
-          <a class="doc reveal" href="{{ $t['url'] }}" target="_blank" rel="noopener">
-        @else
-          <div class="doc reveal">
-        @endif
-            <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+                        <div class="doc" data-reveal>
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
             <div>
-              <h4>{{ $t['ref'] }}</h4>
-              <p>{{ $t['desc'] }}</p>
+              <h4>Directive CEMAC n°0120/25-UEAC-822-CM-42</h4>
+              <p>Impose la facturation électronique certifiée à tous les États membres de la CEMAC.</p>
             </div>
-            @if($t['url'])<span class="pdf">PDF ↗</span>@endif
-        @if($t['url'])
-          </a>
-        @else
-          </div>
-        @endif
-      @endforeach
-    </div>
+                              </div>
+                                <div class="doc" data-reveal>
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <div>
+              <h4>Loi n°47-2024 du 30 décembre 2024 (LF 2025)</h4>
+              <p>Étend le cadre légal (CGI) et définit les sanctions applicables.</p>
+            </div>
+                              </div>
+                                <div class="doc" data-reveal>
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <div>
+              <h4>Loi n°42-2025 du 31 décembre 2025 (LF 2026)</h4>
+              <p>Mesures d&#039;incitation et avantages fiscaux pour les entreprises utilisant le SFEC.</p>
+            </div>
+                              </div>
+                                <a class="doc" data-reveal href="https://sfec.gouv.cg/docs/decret-sfec-2026-101.pdf" target="_blank" rel="noopener">
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <div>
+              <h4>Décret n°2026-101 du 31 mars 2026</h4>
+              <p>Mise en application : facture certifiée obligatoire, affichage, plateforme e-Facture.</p>
+            </div>
+            <span class="pdf">PDF ↗</span>                  </a>
+                                <a class="doc" data-reveal href="https://sfec.gouv.cg/docs/arrete-1518-homologation-terminaux-logiciels-erp.pdf" target="_blank" rel="noopener">
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <div>
+              <h4>Arrêté n°1518</h4>
+              <p>Homologation des terminaux et logiciels ERP.</p>
+            </div>
+            <span class="pdf">PDF ↗</span>                  </a>
+                                <a class="doc" data-reveal href="https://sfec.gouv.cg/docs/arrete-1519-exigences-conformite-fiscale-terminaux-logiciels.pdf" target="_blank" rel="noopener">
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <div>
+              <h4>Arrêté n°1519</h4>
+              <p>Exigences de conformité fiscale des terminaux et logiciels.</p>
+            </div>
+            <span class="pdf">PDF ↗</span>                  </a>
+                                <a class="doc" data-reveal href="https://sfec.gouv.cg/docs/arrete-1520-avantages-fiscaux-entreprises.pdf" target="_blank" rel="noopener">
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <div>
+              <h4>Arrêté n°1520</h4>
+              <p>Avantages fiscaux pour les entreprises.</p>
+            </div>
+            <span class="pdf">PDF ↗</span>                  </a>
+                                <a class="doc" data-reveal href="https://sfec.gouv.cg/docs/arrete-1521-tarifs-homologation-agrement.pdf" target="_blank" rel="noopener">
+                    <div class="doc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <div>
+              <h4>Arrêté n°1521</h4>
+              <p>Tarifs d&#039;homologation et d&#039;agrément.</p>
+            </div>
+            <span class="pdf">PDF ↗</span>                  </a>
+                  </div>
 
     <div class="official">
-      <div class="reveal">
+      <div data-reveal>
         <h4>Guides et démonstrations officiels</h4>
         Guides d'intégration (API, TFC, TCC) et démonstrations interactives de la plateforme e-Facture :
         <a href="https://sfec.gouv.cg/ressources" target="_blank" rel="noopener">sfec.gouv.cg/ressources ↗</a>
       </div>
-      <div class="reveal">
+      <div data-reveal>
         <h4>Contact officiel SFEC</h4>
         Pour toute question à l'administration : <a href="tel:+242061340808" data-no-track>06 134 08 08</a>
         ou <a href="https://sfec.gouv.cg/contact" target="_blank" rel="noopener">formulaire de contact ↗</a>
@@ -821,10 +839,10 @@
   </div>
 </section>
 
-{{-- ══════════ 10. AUDIT GRATUIT ══════════ --}}
+
 <section id="audit">
   <div class="container audit-wrap">
-    <div class="audit-intro reveal">
+    <div class="audit-intro" data-reveal>
       <span class="label">Audit gratuit</span>
       <h2>Faites le point sur votre conformité SFEC</h2>
       <p>Laissez-nous vos coordonnées : un conseiller TOP INFO vous rappelle pour analyser votre situation, sans engagement.</p>
@@ -834,35 +852,37 @@
         <li>Les étapes et le délai pour être en règle</li>
       </ul>
       <div class="audit-contact">
-        <a href="tel:+242061062323">📞 Brazzaville : +242 06 106 23 23</a>
-        <a href="tel:+242061052323">📞 Pointe-Noire : +242 06 105 23 23</a>
+        <a href="tel:+242061062323">{!! $icoPhone !!}Brazzaville : +242 06 106 23 23</a>
+        <a href="tel:+242061052323">{!! $icoPhone !!}Pointe-Noire : +242 06 105 23 23</a>
         <small>Lundi – Vendredi, 8h00 – 16h00</small>
       </div>
     </div>
 
-    <form class="form reveal" id="audit-form" novalidate>
+    <form class="form" data-reveal id="audit-form" novalidate>
       <h3>Demande d'audit gratuit</h3>
       <div class="f-row">
         <div class="f-field">
           <label for="a-nom">Nom et prénom *</label>
-          <input id="a-nom" name="nom" required autocomplete="name">
+          <input id="a-nom" name="nom" required autocomplete="name" aria-describedby="a-nom-err">
+          <small class="f-err" id="a-nom-err" data-msg="Indiquez votre nom et prénom."></small>
         </div>
         <div class="f-field">
           <label for="a-tel">Téléphone *</label>
-          <input id="a-tel" name="tel" type="tel" required autocomplete="tel" placeholder="06 000 00 00">
+          <input id="a-tel" name="tel" type="tel" required autocomplete="tel" placeholder="06 000 00 00" aria-describedby="a-tel-err">
+          <small class="f-err" id="a-tel-err" data-msg="Indiquez un numéro de téléphone valide."></small>
         </div>
       </div>
       <div class="f-row">
         <div class="f-field">
           <label for="a-ent">Entreprise *</label>
-          <input id="a-ent" name="entreprise" required autocomplete="organization">
+          <input id="a-ent" name="entreprise" required autocomplete="organization" aria-describedby="a-ent-err">
+          <small class="f-err" id="a-ent-err" data-msg="Indiquez le nom de votre entreprise."></small>
         </div>
         <div class="f-field">
           <label for="a-prod">Solution qui vous intéresse</label>
           <select id="a-prod" name="produit">
             <option>Je ne sais pas encore</option>
-            @foreach($produits as $p)<option>{{ $p['nom'] }}</option>@endforeach
-          </select>
+            <option>Factura</option><option>T-Connector</option><option>Terminaux TPE</option><option>Applications sur mesure</option>          </select>
         </div>
       </div>
       <div class="f-row">
@@ -893,46 +913,21 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 003.2 17.1L2 22l5-1.3a11 11 0 0013.5-17.2zM12 20a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.5-.4-.4-.5-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
         Envoyer ma demande via WhatsApp
       </button>
+      <p class="f-done" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp s’est ouvert : il ne reste plus qu’à envoyer le message.</p>
       <p class="note">Votre demande s'ouvre dans WhatsApp, prête à être envoyée. Aucune donnée n'est enregistrée sur ce site.</p>
     </form>
   </div>
 </section>
 
-{{-- ══════════ FOOTER ══════════ --}}
-<footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div style="background:rgba(255,255,255,0.12);border-radius:10px;padding:8px 14px;display:inline-block;">
-        <img src="{{ asset('images/logo-topinfo.png') }}" alt="TOP INFO" style="height:48px;width:auto;object-fit:contain;display:block;">
-      </div>
-      <p>Solution informatique de confiance pour les professionnels et organisations au Congo-Brazzaville.</p>
-    </div>
-    <div>
-      <h4>SFEC</h4>
-      <ul>
-        <li><a href="#quoi">C'est quoi le SFEC ?</a></li>
-        <li><a href="#concerne">Suis-je concerné ?</a></li>
-        <li><a href="#solutions">Nos solutions</a></li>
-        @if($clients->isNotEmpty())<li><a href="#clients">Nos références</a></li>@endif
-        @if($videos->isNotEmpty())<li><a href="#videos">Vidéos</a></li>@endif
-        <li><a href="#textes">Textes officiels</a></li>
-        <li><a href="#audit">Audit gratuit</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Contact</h4>
-      <ul>
-        <li><span>📞 Brazzaville : +242 06 106 23 23</span></li>
-        <li><span>📞 Pointe-Noire : +242 06 105 23 23</span></li>
-        <li><span>🕐 Lun–Ven 8H00–16H00</span></li>
-      </ul>
-    </div>
-  </div>
-  <div class="disclaimer">
-    TOP INFO est un prestataire privé et n'est pas l'administration fiscale. En cas de doute, les textes officiels et la DGID font foi.
-  </div>
-  <div class="footer-bottom">© {{ date('Y') }} TOP INFO. Tous droits réservés.</div>
-</footer>
+
+{{-- Barre fixe mobile : appeler / audit gratuit --}}
+<div class="sfec-bar" id="sfec-bar" aria-hidden="true">
+  <a href="tel:+242061062323" class="sfec-bar-call" tabindex="-1">{!! $icoPhone !!}Appeler</a>
+  <a href="#audit" class="sfec-bar-audit" tabindex="-1">Audit gratuit →</a>
+</div>
+
+@include('partials.site-footer', ['footerVariant' => 'sfec'])
+@include('partials.stats-tracker')
 
 <script>
   // ── COMPTE À REBOURS ──
@@ -952,41 +947,6 @@
     setInterval(tick, 1000);
   })();
 
-  // ── FORMULAIRE → WHATSAPP ──
-  document.getElementById('audit-form')?.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const f = this;
-    let ok = true;
-    f.querySelectorAll('[required]').forEach(i => {
-      const empty = !i.value.trim();
-      i.style.borderColor = empty ? '#dc2626' : '';
-      if (empty) ok = false;
-    });
-    if (!ok) { f.querySelector('[required]:placeholder-shown, [required]')?.focus(); return; }
-    const v = name => f.elements[name].value.trim();
-    const lines = [
-      'Bonjour TOP INFO, je souhaite un audit gratuit SFEC.',
-      '',
-      'Nom : ' + v('nom'),
-      'Entreprise : ' + v('entreprise'),
-      'Téléphone : ' + v('tel'),
-      'Solution : ' + v('produit'),
-      'Catégorie : ' + v('categorie'),
-      'Outil actuel : ' + v('systeme'),
-    ];
-    if (v('message')) lines.push('Message : ' + v('message'));
-    window.topinfoTrack?.('audit_whatsapp', v('produit'));
-    window.open('https://wa.me/{{ $waNumber }}?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-  });
-
-  // ── FILTRE DES RÉFÉRENCES PAR SOLUTION ──
-  document.querySelectorAll('.cl-filter').forEach(btn => btn.addEventListener('click', () => {
-    document.querySelectorAll('.cl-filter').forEach(b => b.classList.toggle('active', b === btn));
-    document.querySelectorAll('.cl[data-solution]').forEach(card => {
-      card.hidden = btn.dataset.filter !== '' && card.dataset.solution !== btn.dataset.filter;
-    });
-  }));
-
   // ── BOUTONS PRODUITS → présélection dans le formulaire ──
   document.querySelectorAll('[data-produit]').forEach(a => a.addEventListener('click', () => {
     const sel = document.getElementById('a-prod');
@@ -1003,17 +963,6 @@
     btn.parentElement.replaceChildren(iframe);
   }));
 
-  // ── SCROLL REVEAL ──
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-  // ── MENU MOBILE ──
-  document.getElementById('burger')?.addEventListener('click', () => {
-    document.getElementById('mobile-nav')?.classList.toggle('open');
-  });
 </script>
-@include('partials.stats-tracker')
 </body>
 </html>

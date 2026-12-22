@@ -1,0 +1,83 @@
+/* =============================================================================
+   PAGES DE CONNEXION (layouts/guest) — style aligné sur le site public
+   DESIGN.md §6.17. Couleurs et polices identiques à resources/css/site.css.
+   ============================================================================= */
+:root {
+  --ti-night: #050F3A; --ti-blue-deep: #0A1F6E; --ti-blue: #2563EB; --ti-accent-dark: #93C5FD;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+.auth-body { font-family: var(--font-body); background: #f8faff; color: #1e293b; }
+
+/* Panneau de marque */
+.auth-brand { position: relative; overflow: hidden; isolation: isolate; align-items: center; justify-content: center; background: var(--ti-night); }
+.auth-brand-grid {
+  position: absolute; inset: 0; z-index: -2;
+  background-image: linear-gradient(rgba(96,165,250,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(96,165,250,.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+.auth-brand-glow { position: absolute; z-index: -1; left: 50%; top: 30%; width: 640px; height: 480px; transform: translate(-50%, -50%); background: radial-gradient(ellipse at center, rgba(37,99,235,.38), transparent 65%); pointer-events: none; }
+.auth-brand .constellation { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.auth-brand.has-constellation .auth-brand-grid { opacity: .4; }
+.auth-brand-inner { position: relative; max-width: 30rem; padding: 3rem; text-align: center; }
+.auth-logo { display: inline-flex; padding: .3rem .8rem; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px -16px rgba(0,0,0,.6); transition: transform .3s var(--ease-out); }
+.auth-logo img { height: 84px; width: auto; display: block; }
+.auth-logo--sm { box-shadow: 0 10px 30px -12px rgba(10,31,110,.35); }
+.auth-logo--sm img { height: 64px; }
+.auth-kicker { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: 2.25rem; font: 500 .72rem var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ti-accent-dark); }
+.auth-kicker::before { content: ''; width: 6px; height: 6px; background: currentColor; transform: rotate(45deg); }
+.auth-title { margin-top: .75rem; font: 700 clamp(2.4rem, 4vw, 3.2rem)/1.05 var(--font-display); letter-spacing: -.02em; color: #fff; }
+.auth-lead { margin: 1rem auto 0; max-width: 26rem; font-size: 1.02rem; line-height: 1.65; color: rgba(255,255,255,.68); }
+.auth-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2.75rem; border-top: 1px solid rgba(255,255,255,.1); }
+.auth-stats > div { display: flex; flex-direction: column-reverse; gap: .35rem; padding: 1.25rem .5rem 0; }
+.auth-stats > div + div { border-left: 1px solid rgba(255,255,255,.1); }
+.auth-stats dd { font: 700 1.75rem/1 var(--font-display); color: #fff; }
+.auth-stats dt { font: 500 .66rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+
+/* Colonne du formulaire */
+.auth-main { position: relative; background: #f8faff; padding-block: 4rem 2rem; }
+.auth-back { position: absolute; top: 1.5rem; left: 1.5rem; display: inline-flex; align-items: center; gap: .45rem; font-size: .86rem; font-weight: 500; color: #64748b; text-decoration: none; transition: color .2s; }
+.auth-back svg { width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
+.auth-card { padding: 2.5rem; background: #fff; border: 1px solid #e0eaff; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(10,31,110,.25); animation: auth-in .6s var(--ease-out) both; }
+@keyframes auth-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.auth-copy { margin-top: 2rem; text-align: center; font-size: .8rem; color: #94a3b8; }
+
+/* Éléments du formulaire (vues auth/*) */
+.auth-card h2 { font-family: var(--font-display); letter-spacing: -.01em; color: var(--ti-blue-deep); }
+.auth-card input[type="email"], .auth-card input[type="password"], .auth-card input[type="text"] { transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.auth-card input[type="email"]:focus, .auth-card input[type="password"]:focus, .auth-card input[type="text"]:focus { background: #fff; box-shadow: 0 0 0 4px rgba(37,99,235,.12); }
+.auth-field-ic { transition: color .2s; }
+.auth-field:focus-within .auth-field-ic { color: var(--ti-blue); }
+.auth-pass-toggle { position: absolute; inset-block: 0; right: .5rem; display: grid; place-items: center; width: 40px; border: 0; background: none; color: #94a3b8; cursor: pointer; border-radius: 10px; transition: color .2s; }
+.auth-pass-toggle svg { width: 20px; height: 20px; }
+.auth-submit { position: relative; overflow: hidden; font-family: var(--font-display); letter-spacing: .02em; text-transform: none; font-size: .95rem; transition: transform .2s var(--ease-out), box-shadow .2s, background-color .2s; }
+.auth-submit svg { transition: transform .3s var(--ease-out); }
+.auth-submit .auth-spinner { display: none; }
+.auth-submit.is-loading { pointer-events: none; opacity: .85; }
+.auth-submit.is-loading .auth-arrow { display: none; }
+.auth-submit.is-loading .auth-spinner { display: block; animation: auth-spin .8s linear infinite; }
+@keyframes auth-spin { to { transform: rotate(360deg); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .auth-back:hover { color: var(--ti-blue-deep); }
+  .auth-back:hover svg { transform: translateX(-3px); }
+  .auth-logo:hover { transform: translateY(-2px); }
+  .auth-pass-toggle:hover { color: var(--ti-blue-deep); }
+  .auth-submit:hover { transform: translateY(-1px); box-shadow: 0 14px 30px -10px rgba(37,99,235,.6); }
+  .auth-submit:hover .auth-arrow { transform: translateX(3px); }
+}
+:focus-visible { outline: 2px solid var(--ti-blue); outline-offset: 3px; }
+.auth-brand :focus-visible { outline-color: var(--ti-accent-dark); }
+
+@media (max-width: 640px) {
+  .auth-card { padding: 1.75rem 1.4rem; }
+  .auth-back { top: 1rem; left: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-card { animation: none; }
+  .auth-submit.is-loading .auth-spinner { animation: none; }
+}
