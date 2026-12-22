@@ -10,6 +10,7 @@ use App\Http\Controllers\GalerieController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PageController::class, 'index']);
+Route::view('/sfec', 'sfec')->name('sfec');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

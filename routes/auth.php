@@ -12,10 +12,8 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
-        ->name('register');
-
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    // Inscription fermée, comme sur le site en ligne (/register → 404) : les comptes
+    // administrateurs se créent depuis le serveur, pas depuis le site public.
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
