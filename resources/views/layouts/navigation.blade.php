@@ -1,92 +1,68 @@
-<div x-data="{ sidebarOpen: false }">
-    <nav class="fixed inset-y-0 left-0 z-30 w-64 flex flex-col bg-gradient-to-b from-[#0A1F6E] via-[#1A3FA8] to-[#1A3FA8] shadow-2xl transition-all duration-300 ease-out lg:translate-x-0" :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'">
-        <div class="flex items-center gap-3 px-6 h-16 border-b border-white/10">
-            <div style="background:rgba(255,255,255,0.12);border-radius:8px;padding:5px 10px;display:inline-block;">
-                <img src="{{ asset('images/logo-topinfo.png') }}" alt="TOP INFO" style="height:36px;width:auto;object-fit:contain;display:block;">
-            </div>
-        </div>
+{{-- Barre latérale du back-office. Groupes : pilotage, contenu du site, SFEC, autres. --}}
+<div class="adm-overlay" x-show="sidebarOpen" x-transition.opacity @click="sidebarOpen = false" x-cloak></div>
 
-        <div class="flex-1 overflow-y-auto py-4 px-3 space-y-1 sidebar-scroll">
-            <p class="px-3 text-xs font-semibold text-blue-300/50 uppercase tracking-wider mb-3">Menu principal</p>
-
-            <x-sidebar-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" icon="dashboard">
-                {{ __('Tableau de bord') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('stats.index')" :active="request()->routeIs('stats.*')" icon="stats">
-                {{ __('Statistiques') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('projects.index')" :active="request()->routeIs('projects.*')" icon="projects">
-                {{ __('Projets') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('services.index')" :active="request()->routeIs('services.*')" icon="services">
-                {{ __('Services') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('partenaires.index')" :active="request()->routeIs('partenaires.*')" icon="partenaires">
-                {{ __('Partenaires') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('actuality.index')" :active="request()->routeIs('actuality.*')" icon="actuality">
-                {{ __('Actualités') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('galerie.index')" :active="request()->routeIs('galerie.*')" icon="galerie">
-                {{ __('Galerie') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('videos.index')" :active="request()->routeIs('videos.*')" icon="videos">
-                {{ __('Vidéos') }}
-            </x-sidebar-link>
-
-            <x-sidebar-link :href="route('clients-sfec.index')" :active="request()->routeIs('clients-sfec.*')" icon="clients">
-                {{ __('Clients SFEC') }}
-            </x-sidebar-link>
-        </div>
-
-        <div class="p-3 border-t border-white/10">
-            <div x-data="{ profileOpen: false }" class="relative">
-                <button @click="profileOpen = !profileOpen" class="flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 group">
-                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#2563EB] to-[#0A1F6E] flex items-center justify-center text-white text-sm font-bold shadow-lg">
-                        {{ substr(Auth::user()->name, 0, 2) }}
-                    </div>
-                    <div class="flex-1 text-left min-w-0">
-                        <p class="text-sm font-medium truncate">{{ Auth::user()->name }}</p>
-                        <p class="text-xs text-blue-300/60 truncate">{{ Auth::user()->email }}</p>
-                    </div>
-                    <svg class="w-4 h-4 text-blue-300/60 group-hover:text-white transition-colors" :class="{'rotate-180': profileOpen}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </button>
-                <div x-show="profileOpen" @click.outside="profileOpen = false" class="absolute bottom-full left-0 right-0 mb-2 bg-[#1A3FA8] border border-white/10 rounded-xl shadow-xl overflow-hidden" x-cloak>
-                    <a href="{{ route('profile.edit') }}" class="flex items-center gap-3 px-4 py-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                        </svg>
-                        Mon profil
-                    </a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="flex items-center gap-3 w-full px-4 py-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                            </svg>
-                            Déconnexion
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <div class="lg:hidden">
-        <div x-show="sidebarOpen" @click="sidebarOpen = false" class="fixed inset-0 z-20 bg-black/50 backdrop-blur-sm" x-cloak></div>
-        <button @click="sidebarOpen = !sidebarOpen" class="fixed top-4 left-4 z-20 p-2.5 bg-white rounded-xl shadow-lg text-gray-700 hover:text-brand-blue transition-colors border border-gray-200">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+<nav class="adm-sidebar" :class="{ 'is-open': sidebarOpen }" aria-label="Menu du back-office">
+    <div class="adm-brand">
+        <a href="{{ route('dashboard') }}" class="adm-brand-link">
+            <span class="adm-brand-logo"><img src="{{ asset('images/opt/logo-topinfo-mark.webp') }}" alt="" width="239" height="310"></span>
+            <span class="adm-brand-text">
+                <strong>TOP INFO</strong>
+                <small>Back-office</small>
+            </span>
+        </a>
+        <button type="button" class="adm-sidebar-close" @click="sidebarOpen = false" aria-label="Fermer le menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
     </div>
-</div>
+
+    <div class="adm-nav sidebar-scroll" @click="if ($event.target.closest('a')) sidebarOpen = false">
+        <p class="adm-nav-label">Pilotage</p>
+        <x-sidebar-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" icon="dashboard">Tableau de bord</x-sidebar-link>
+        <x-sidebar-link :href="route('stats.index')" :active="request()->routeIs('stats.*')" icon="stats">Statistiques</x-sidebar-link>
+
+        <p class="adm-nav-label">Contenu du site</p>
+        <x-sidebar-link :href="route('services.index')" :active="request()->routeIs('services.*')" icon="services">Services</x-sidebar-link>
+        <x-sidebar-link :href="route('partenaires.index')" :active="request()->routeIs('partenaires.*')" icon="partenaires">Partenaires</x-sidebar-link>
+        <x-sidebar-link :href="route('actuality.index')" :active="request()->routeIs('actuality.*')" icon="actuality">Actualités</x-sidebar-link>
+        <x-sidebar-link :href="route('galerie.index')" :active="request()->routeIs('galerie.*')" icon="galerie">Galerie</x-sidebar-link>
+
+        <p class="adm-nav-label"><i class="adm-dot-sfec" aria-hidden="true"></i>Page SFEC</p>
+        <x-sidebar-link :href="route('clients-sfec.index')" :active="request()->routeIs('clients-sfec.*')" icon="clients">Clients SFEC</x-sidebar-link>
+        <x-sidebar-link :href="route('videos.index')" :active="request()->routeIs('videos.*')" icon="videos">Vidéos</x-sidebar-link>
+
+        <p class="adm-nav-label">Autres</p>
+        <x-sidebar-link :href="route('projects.index')" :active="request()->routeIs('projects.*')" icon="projects" hint="Non affiché sur le site">Projets</x-sidebar-link>
+    </div>
+
+    <div class="adm-sidebar-foot">
+        <a href="{{ url('/') }}" target="_blank" rel="noopener" class="adm-sidebar-site">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+            Voir le site public
+            <span class="adm-ext" aria-hidden="true">↗</span>
+        </a>
+
+        <div x-data="{ profileOpen: false }" class="adm-profile" @click.outside="profileOpen = false">
+            <button type="button" @click="profileOpen = !profileOpen" class="adm-profile-btn" :aria-expanded="profileOpen">
+                <span class="adm-avatar">{{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}</span>
+                <span class="adm-profile-text">
+                    <strong>{{ Auth::user()->name }}</strong>
+                    <small>{{ Auth::user()->email }}</small>
+                </span>
+                <svg class="adm-chevron" :class="{ 'rotate-180': profileOpen }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg>
+            </button>
+            <div class="adm-profile-menu" x-show="profileOpen" x-transition x-cloak>
+                <a href="{{ route('profile.edit') }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>
+                    Mon profil
+                </a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5M20 12H9M12 21H6a2 2 0 01-2-2V5a2 2 0 012-2h6"/></svg>
+                        Déconnexion
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>

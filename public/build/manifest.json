@@ -3,6 +3,15 @@
     "file": "assets/constellation-BU5IAddQ.js",
     "name": "constellation"
   },
+  "resources/css/admin.css": {
+    "file": "assets/admin-DEJzhl_0.css",
+    "name": "admin",
+    "names": [
+      "admin.css"
+    ],
+    "src": "resources/css/admin.css",
+    "isEntry": true
+  },
   "resources/css/app.css": {
     "file": "assets/app-DZrbcca4.css",
     "name": "app",
