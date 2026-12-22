@@ -9,6 +9,7 @@
 #   1. sauvegarde le code actuel (les 5 dernières sauvegardes sont gardées dans ~/)
 #   2. récupère la dernière version depuis GitHub (branche main)
 #   3. copie les images publiques dans public_html/images
+#      et les styles/scripts compilés dans public_html/build
 #   4. installe les dépendances PHP si composer.lock a changé
 #   5. crée les nouvelles tables (migrations) et vide le cache
 #
@@ -43,6 +44,18 @@ fi
 echo "→ Images publiques → $PUBLIC_ROOT/images"
 mkdir -p "$PUBLIC_ROOT/images"
 cp -r public/images/. "$PUBLIC_ROOT/images/"
+
+# Styles et scripts compilés (npm run build, fait en local et versionné) :
+# Laravel lit le manifeste dans public/build, le navigateur charge public_html/build.
+echo "→ Styles et scripts compilés → $PUBLIC_ROOT/build"
+if [ -f public/build/manifest.json ]; then
+    rm -rf "$PUBLIC_ROOT/build.new"
+    cp -r public/build "$PUBLIC_ROOT/build.new"
+    rm -rf "$PUBLIC_ROOT/build"
+    mv "$PUBLIC_ROOT/build.new" "$PUBLIC_ROOT/build"
+else
+    echo "  ⚠ public/build absent du dépôt : styles non mis à jour (lancer npm run build en local)."
+fi
 
 if ! git diff --quiet "$OLD_COMMIT" "$NEW_COMMIT" -- composer.lock; then
     echo "→ composer.lock a changé : installation des dépendances"
