@@ -28,7 +28,7 @@
                             <h3 class="adm-row-title">{{ $video->title }}</h3>
                             @if($video->description)<p class="adm-muted adm-clamp">{{ $video->description }}</p>@endif
                         </div>
-                        <x-adm.actions :edit="route('videos.edit', $video->id)" :destroy="route('videos.destroy', $video->id)" :name="$video->title" />
+                        <x-adm.actions :edit="route('videos.edit', $video->id)" :destroy="route('videos.destroy', $video->id)" :name="$video->title" :image="$video->thumbnail_url" kind="cette vidéo" where="de la page SFEC" />
                     </article>
                 @endforeach
             </div>

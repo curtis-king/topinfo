@@ -23,7 +23,7 @@
                             <h3 class="adm-row-title">{{ $service->name }}</h3>
                             @if($service->description)<p class="adm-muted adm-clamp">{{ $service->description }}</p>@endif
                         </div>
-                        <x-adm.actions :edit="route('services.edit', $service->id)" :destroy="route('services.destroy', $service->id)" :name="$service->name" />
+                        <x-adm.actions :edit="route('services.edit', $service->id)" :destroy="route('services.destroy', $service->id)" :name="$service->name" :image="$service->icon_url" kind="ce service" where="de la section « Nos services » de l'accueil" />
                     </article>
                 @endforeach
             </div>

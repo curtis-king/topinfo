@@ -23,7 +23,7 @@
                             <h3 class="adm-tile-title">{{ $galerie->title }}</h3>
                             @if($galerie->description)<p class="adm-muted adm-clamp">{{ $galerie->description }}</p>@endif
                         </div>
-                        <x-adm.actions :edit="route('galerie.edit', $galerie->id)" :destroy="route('galerie.destroy', $galerie->id)" :name="$galerie->title" compact />
+                        <x-adm.actions :edit="route('galerie.edit', $galerie->id)" :destroy="route('galerie.destroy', $galerie->id)" :name="$galerie->title" :image="$galerie->image_url" kind="cette photo" where="de la galerie de l'accueil" compact />
                     </article>
                 @endforeach
             </div>

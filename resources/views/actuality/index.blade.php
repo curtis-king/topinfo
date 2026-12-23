@@ -25,7 +25,7 @@
                             <h3 class="adm-row-title">{{ $actu->title }}</h3>
                             @if($actu->description)<p class="adm-muted adm-clamp">{{ $actu->description }}</p>@endif
                         </div>
-                        <x-adm.actions :edit="route('actuality.edit', $actu->id)" :destroy="route('actuality.destroy', $actu->id)" :name="$actu->title" />
+                        <x-adm.actions :edit="route('actuality.edit', $actu->id)" :destroy="route('actuality.destroy', $actu->id)" :name="$actu->title" :image="$actu->image_url" kind="cette actualité" where="de la section « Actualités » de l'accueil" />
                     </article>
                 @endforeach
             </div>

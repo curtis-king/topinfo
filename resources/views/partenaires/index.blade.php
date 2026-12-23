@@ -20,7 +20,7 @@
                             @endif
                         </div>
                         <h3 class="adm-tile-title">{{ $partenaire->name }}</h3>
-                        <x-adm.actions :edit="route('partenaires.edit', $partenaire->id)" :destroy="route('partenaires.destroy', $partenaire->id)" :name="$partenaire->name" compact />
+                        <x-adm.actions :edit="route('partenaires.edit', $partenaire->id)" :destroy="route('partenaires.destroy', $partenaire->id)" :name="$partenaire->name" :image="$partenaire->logo_url" kind="ce partenaire" where="du ruban des partenaires de l'accueil" compact />
                     </article>
                 @endforeach
             </div>

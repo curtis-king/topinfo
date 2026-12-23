@@ -25,7 +25,7 @@
                             <h3 class="adm-row-title">{{ $project->name }}</h3>
                             @if($project->description)<p class="adm-muted adm-clamp">{{ $project->description }}</p>@endif
                         </div>
-                        <x-adm.actions :edit="route('projects.edit', $project->id)" :destroy="route('projects.destroy', $project->id)" :name="$project->name" />
+                        <x-adm.actions :edit="route('projects.edit', $project->id)" :destroy="route('projects.destroy', $project->id)" :name="$project->name" :image="$project->image_url" kind="ce projet" />
                     </article>
                 @endforeach
             </div>

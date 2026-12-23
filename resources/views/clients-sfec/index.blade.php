@@ -23,7 +23,7 @@
                         <h3 class="adm-tile-title">{{ $client->name }}</h3>
                         <p class="adm-muted">{{ $client->secteur }}</p>
                         <span class="adm-sol {{ $client->solution === 'Factura' ? 'adm-sol--factura' : '' }}">{{ $client->solution }}</span>
-                        <x-adm.actions :edit="route('clients-sfec.edit', $client->id)" :destroy="route('clients-sfec.destroy', $client->id)" :name="$client->name" compact />
+                        <x-adm.actions :edit="route('clients-sfec.edit', $client->id)" :destroy="route('clients-sfec.destroy', $client->id)" :name="$client->name" :image="$client->logo_url" kind="ce client SFEC" where="de la page SFEC" compact />
                     </article>
                 @endforeach
             </div>
