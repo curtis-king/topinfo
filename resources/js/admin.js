@@ -17,3 +17,26 @@ function countUp(el) {
 }
 
 document.querySelectorAll('[data-count]').forEach(countUp);
+
+/* Recherche instantanée dans les listes */
+document.querySelectorAll('[data-adm-search]').forEach((input) => {
+  const page = input.closest('.adm-page') || document;
+  const items = [...page.querySelectorAll('[data-adm-item]')];
+  const count = page.querySelector('[data-adm-count]');
+  const label = page.querySelector('[data-adm-count-label]');
+  const none = page.querySelector('[data-adm-noresult]');
+  const normalize = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  input.addEventListener('input', () => {
+    const q = normalize(input.value.trim());
+    let shown = 0;
+    items.forEach((el) => {
+      const ok = !q || normalize(el.dataset.search || el.textContent).includes(q);
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) count.textContent = shown;
+    if (label) label.textContent = shown > 1 ? label.dataset.plural : label.dataset.singular;
+    if (none) none.hidden = shown > 0;
+  });
+});
