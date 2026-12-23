@@ -190,3 +190,90 @@ window.addEventListener('pageshow', (e) => {
   if (!e.persisted) return;
   document.querySelectorAll('[data-adm-submit].is-loading').forEach((btn) => window.location.reload());
 });
+
+/* Message de confirmation : disparaît après 5 s (pause au survol) */
+document.querySelectorAll('[data-adm-toast]').forEach((toast) => {
+  const bar = toast.querySelector('.adm-toast-bar');
+  const leave = () => {
+    if (toast.classList.contains('is-leaving')) return;
+    toast.classList.add('is-leaving');
+    setTimeout(() => toast.remove(), 320);
+  };
+  toast.querySelector('[data-adm-toast-close]').addEventListener('click', leave);
+  if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bar.addEventListener('animationend', leave);
+  } else {
+    let t = setTimeout(leave, 6000);
+    toast.addEventListener('mouseenter', () => clearTimeout(t));
+    toast.addEventListener('mouseleave', () => { t = setTimeout(leave, 3000); });
+  }
+});
+
+/* Courbe : repère vertical + infobulle (souris, doigt ou flèches du clavier) */
+document.querySelectorAll('[data-adm-area]').forEach((chart) => {
+  const pts = JSON.parse(chart.dataset.points || '[]');
+  const yMax = parseFloat(chart.dataset.ymax) || 1;
+  if (!pts.length) return;
+  const plot = chart.querySelector('.ch-area-plot');
+  const cross = chart.querySelector('.ch-cross');
+  const dv = chart.querySelector('.ch-dot--visits');
+  const dp = chart.querySelector('.ch-dot--views');
+  const tip = chart.querySelector('.ch-tip');
+  const fmt = (n) => n.toLocaleString('fr-FR');
+  let idx = null;
+
+  const show = (i) => {
+    idx = Math.max(0, Math.min(pts.length - 1, i));
+    const p = pts[idx];
+    const xPct = pts.length > 1 ? (idx / (pts.length - 1)) * 100 : 50;
+    [cross, dv, dp, tip].forEach((el) => { el.hidden = false; });
+    cross.style.left = `${xPct}%`;
+    dv.style.left = dp.style.left = `${xPct}%`;
+    dv.style.top = `${100 - (p.visits / yMax) * 100}%`;
+    dp.style.top = `${100 - (p.views / yMax) * 100}%`;
+    tip.innerHTML = `<b>${p.label}</b>`
+      + `<span><i style="background:#2563EB"></i>Visites<strong>${fmt(p.visits)}</strong></span>`
+      + `<span><i style="background:#0E9FB2"></i>Pages vues<strong>${fmt(p.views)}</strong></span>`;
+    const w = plot.clientWidth;
+    const tw = tip.offsetWidth;
+    let left = (xPct / 100) * w + 14;
+    if (left + tw > w) left = (xPct / 100) * w - tw - 14;
+    tip.style.left = `${Math.max(0, left)}px`;
+  };
+  const hide = () => { [cross, dv, dp, tip].forEach((el) => { el.hidden = true; }); };
+  const fromEvent = (e) => {
+    const r = plot.getBoundingClientRect();
+    return Math.round(((e.clientX - r.left) / r.width) * (pts.length - 1));
+  };
+
+  plot.addEventListener('pointermove', (e) => show(fromEvent(e)));
+  plot.addEventListener('pointerdown', (e) => show(fromEvent(e)));
+  plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+  plot.addEventListener('focus', () => show(idx ?? pts.length - 1));
+  plot.addEventListener('blur', hide);
+  plot.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show((idx ?? pts.length) - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show((idx ?? -1) + 1); }
+    if (e.key === 'Home') { e.preventDefault(); show(0); }
+    if (e.key === 'End') { e.preventDefault(); show(pts.length - 1); }
+    if (e.key === 'Escape') hide();
+  });
+});
+
+/* Anneaux : survoler une ligne de la légende met sa part en avant */
+document.querySelectorAll('[data-adm-donut]').forEach((donut) => {
+  const on = (i) => {
+    donut.classList.add('has-focus');
+    donut.querySelectorAll('[data-i]').forEach((el) => el.classList.toggle('is-on', el.dataset.i === i));
+  };
+  const off = () => {
+    donut.classList.remove('has-focus');
+    donut.querySelectorAll('.is-on').forEach((el) => el.classList.remove('is-on'));
+  };
+  donut.querySelectorAll('[data-i]').forEach((el) => {
+    el.addEventListener('mouseenter', () => on(el.dataset.i));
+    el.addEventListener('focus', () => on(el.dataset.i));
+    el.addEventListener('mouseleave', off);
+    el.addEventListener('blur', off);
+  });
+});

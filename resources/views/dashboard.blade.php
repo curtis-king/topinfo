@@ -110,30 +110,36 @@
                     <div class="is-sfec"><small>Audits SFEC</small><strong data-count="{{ $audits }}">{{ $audits }}</strong></div>
                 </div>
 
-                <div class="dash-chart" role="img" aria-label="Visites par jour sur 7 jours">
-                    @foreach($stats['chart'] as $day)
-                        @php $isToday = $day['date']->isSameDay($now); @endphp
-                        <div class="dash-bar{{ $isToday ? ' is-today' : '' }}" style="--h: {{ max(4, round($day['visits'] / $max * 100)) }}%">
-                            <span class="dash-bar-tip">{{ $day['visits'] }} visite{{ $day['visits'] > 1 ? 's' : '' }}</span>
-                            <i></i>
-                            <small>{{ $isToday ? 'Auj.' : ucfirst($day['date']->locale('fr')->translatedFormat('D')) }}</small>
-                        </div>
-                    @endforeach
-                </div>
+                @php
+                    $dashPoints = collect($stats['chart'])->map(fn ($d) => [
+                        'label'  => $d['date']->isSameDay($now) ? "Aujourd'hui" : ucfirst($d['date']->locale('fr')->translatedFormat('l d/m')),
+                        'short'  => $d['date']->isSameDay($now) ? 'Auj.' : ucfirst($d['date']->locale('fr')->translatedFormat('D')),
+                        'visits' => $d['visits'],
+                        'views'  => $d['views'],
+                    ])->values()->all();
+                @endphp
+                <ul class="st-keys dash-keys" aria-label="Légende">
+                    <li><i class="st-key st-key--area" style="--c: #2563EB"></i> Visites</li>
+                    <li><i class="st-key st-key--line" style="--c: #0E9FB2"></i> Pages vues</li>
+                </ul>
+                <x-adm.chart.area :points="$dashPoints" :height="170" id="dash-area" />
             </section>
 
-            {{-- Profil --}}
-            <section class="dash-panel dash-profile" data-adm-reveal>
-                <span class="dash-avatar">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
-                <h3>{{ $user->name }}</h3>
-                <p>{{ $user->email }}</p>
-                @if($user->getRoleNames()->isNotEmpty())
-                    <span class="dash-role">{{ $user->getRoleNames()->implode(', ') }}</span>
+            {{-- Appareils --}}
+            <section class="dash-panel dash-devices" data-adm-reveal>
+                <header class="dash-panel-head">
+                    <div>
+                        <span class="dash-kicker">Appareils · 7 jours</span>
+                        <h3>Sur quoi nous lit-on ?</h3>
+                    </div>
+                </header>
+                @php $dev = $stats['devices']->mapWithKeys(fn ($n, $k) => [ucfirst($k) => $n])->all(); @endphp
+                @if(empty($dev))
+                    <p class="st-empty">Pas encore de données.</p>
+                @else
+                    <x-adm.chart.donut :items="$dev" :colors="['Mobile' => '#2563EB', 'Ordinateur' => '#0E9FB2', 'Tablette' => '#8DB31A']"
+                        :center="round(($dev['Mobile'] ?? 0) / max(1, array_sum($dev)) * 100).' %'" caption="sur mobile" />
                 @endif
-                <div class="dash-profile-links">
-                    <a href="{{ route('profile.edit') }}">Modifier mon profil</a>
-                    <a href="{{ url('/') }}" target="_blank" rel="noopener">Voir le site ↗</a>
-                </div>
             </section>
         </div>
     </div>
