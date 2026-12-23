@@ -20,7 +20,30 @@ class StatsController extends Controller
     {
         $days = in_array((int) $request->query('jours'), self::PERIODS, true) ? (int) $request->query('jours') : 30;
 
-        return view('stats.index', ['days' => $days] + self::summary($days));
+        return view('stats.index', ['days' => $days, 'previous' => self::previous($days)] + self::summary($days));
+    }
+
+    /**
+     * Visites et pages vues de la période précédente de même durée (pour comparer).
+     */
+    public static function previous(int $days): array
+    {
+        $now = CarbonImmutable::now(self::TZ);
+        $to = $now->startOfDay()->subDays($days - 1);
+        $from = $to->subDays($days);
+
+        $views = SiteHit::query()
+            ->where('type', 'view')
+            ->where('created_at', '>=', $from->utc())
+            ->where('created_at', '<', $to->utc())
+            ->toBase()
+            ->get(['visitor', 'created_at']);
+
+        $visits = $views
+            ->groupBy(fn ($h) => CarbonImmutable::parse($h->created_at, 'UTC')->setTimezone(self::TZ)->toDateString())
+            ->sum(fn (Collection $d) => $d->pluck('visitor')->unique()->count());
+
+        return ['visits' => $visits, 'pageViews' => $views->count()];
     }
 
     /**

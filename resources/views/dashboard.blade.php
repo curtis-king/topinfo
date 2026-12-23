@@ -1,194 +1,146 @@
+@php
+    use Illuminate\Support\Carbon;
+
+    $user  = Auth::user();
+    $first = explode(' ', trim($user->name))[0];
+    $now   = Carbon::now('Africa/Brazzaville');
+    $hour  = (int) $now->format('G');
+    $hello = $hour < 12 ? 'Bonjour' : ($hour < 18 ? 'Bon après-midi' : 'Bonsoir');
+
+    // Dernier ajout d'un type de contenu (« il y a 3 jours »)
+    $last = function (string $model) {
+        $at = $model::max('created_at');
+        return $at ? 'Dernier ajout ' . Carbon::parse($at)->locale('fr')->diffForHumans() : 'Aucun élément pour l\'instant';
+    };
+
+    $clientsAll = \App\Models\ClientSfec::count();
+    $clientsPub = \App\Models\ClientSfec::where('is_published', true)->count();
+    $videosAll  = \App\Models\Video::count();
+    $videosPub  = \App\Models\Video::where('is_published', true)->count();
+
+    // Les couleurs des cartes font partie du tableau de bord (choix de l'équipe).
+    $cards = [
+        ['Services',     \App\Models\services::count(),    $last(\App\Models\services::class),    'services.index',     'services.create',     'emerald', 'services'],
+        ['Partenaires',  \App\Models\Partenaires::count(), $last(\App\Models\Partenaires::class), 'partenaires.index',  'partenaires.create',  'violet',  'partenaires'],
+        ['Actualités',   \App\Models\actuality::count(),   $last(\App\Models\actuality::class),   'actuality.index',    'actuality.create',    'amber',   'actuality'],
+        ['Galerie',      \App\Models\Galerie::count(),     $last(\App\Models\Galerie::class),     'galerie.index',      'galerie.create',      'pink',    'galerie'],
+        ['Clients SFEC', $clientsAll, $clientsPub . ' affiché' . ($clientsPub > 1 ? 's' : '') . ' sur la page SFEC', 'clients-sfec.index', 'clients-sfec.create', 'teal', 'clients'],
+        ['Vidéos',       $videosAll,  $videosPub . ' publiée' . ($videosPub > 1 ? 's' : '') . ' sur la page SFEC',    'videos.index',       'videos.create',       'red',  'videos'],
+        ['Projets',      \App\Models\projects::count(),    'Non affiché sur le site',             'projects.index',     'projects.create',     'blue',    'projects'],
+    ];
+
+    $icons = [
+        'services'    => '<path d="M10.3 4.3c.4-1.8 2.9-1.8 3.4 0a1.7 1.7 0 002.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 001 2.5c1.8.5 1.8 3 0 3.4a1.7 1.7 0 00-1 2.6c.9 1.5-.9 3.3-2.4 2.4a1.7 1.7 0 00-2.6 1c-.5 1.8-3 1.8-3.4 0a1.7 1.7 0 00-2.5-1c-1.6.9-3.3-.9-2.4-2.4a1.7 1.7 0 00-1.1-2.6c-1.8-.4-1.8-2.9 0-3.4a1.7 1.7 0 001.1-2.5c-.9-1.6.8-3.3 2.4-2.4a1.7 1.7 0 002.5-1.1z"/><circle cx="12" cy="12" r="3"/>',
+        'partenaires' => '<path d="M17 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1"/><circle cx="10" cy="8" r="4"/><path d="M21 20v-1a4 4 0 00-3-3.9M16 4.1a4 4 0 010 7.8"/>',
+        'actuality'   => '<path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2M7 16h6M7 8h6v4H7z"/>',
+        'galerie'     => '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+        'clients'     => '<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16M3 21h18M9 7h1M9 11h1M14 7h1M14 11h1M10 21v-5h4v5"/>',
+        'videos'      => '<path d="M15 10l4.6-2.3A1 1 0 0121 8.6v6.8a1 1 0 01-1.4.9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/>',
+        'projects'    => '<path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>',
+    ];
+
+    $stats  = \App\Http\Controllers\StatsController::summary(7);
+    $max    = max(1, max(array_column($stats['chart'], 'visits')));
+    $audits = $stats['events']['audit_whatsapp'] ?? 0;
+    $calls  = $stats['events']['tel_click'] ?? 0;
+@endphp
+
 <x-app-layout>
     <x-slot name="header">
-        Tableau de bord
+        <div>
+            <h2>Tableau de bord</h2>
+            <p class="text-sm">{{ ucfirst($now->locale('fr')->translatedFormat('l j F Y')) }}</p>
+        </div>
     </x-slot>
 
-    <div class="px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Projets</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-1">{{ \App\Models\projects::count() }}</p>
-                        <p class="text-xs text-green-600 mt-1 flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-                            Actif
-                        </p>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-200">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-50">
-                    <a href="{{ route('projects.index') }}" class="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1">
-                        Voir les projets
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
+    <div class="dash">
+        {{-- Accueil --}}
+        <section class="dash-hello" data-adm-reveal>
+            <div class="dash-hello-text">
+                <span class="dash-kicker">◆ Back-office TOP INFO</span>
+                <h1>{{ $hello }}, {{ $first }} 👋</h1>
+                <p>Voici l'état du site aujourd'hui. Ajoutez un contenu en un clic :</p>
             </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Services</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-1">{{ \App\Models\services::count() }}</p>
-                        <p class="text-xs text-green-600 mt-1 flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-                            Actif
-                        </p>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-200">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-50">
-                    <a href="{{ route('services.index') }}" class="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center gap-1">
-                        Voir les services
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
+            <div class="dash-quick">
+                <a href="{{ route('partenaires.create') }}" class="dash-chip"><span>+</span> Partenaire</a>
+                <a href="{{ route('galerie.create') }}" class="dash-chip"><span>+</span> Photo</a>
+                <a href="{{ route('actuality.create') }}" class="dash-chip"><span>+</span> Actualité</a>
+                <a href="{{ route('clients-sfec.create') }}" class="dash-chip dash-chip--sfec"><span>+</span> Client SFEC</a>
+                <a href="{{ route('videos.create') }}" class="dash-chip"><span>+</span> Vidéo</a>
             </div>
+        </section>
 
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Partenaires</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-1">{{ \App\Models\Partenaires::count() }}</p>
-                        <p class="text-xs text-green-600 mt-1 flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-                            Actif
-                        </p>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-400 to-violet-600 flex items-center justify-center shadow-lg shadow-violet-200">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-50">
-                    <a href="{{ route('partenaires.index') }}" class="text-sm text-violet-600 hover:text-violet-700 font-medium flex items-center gap-1">
-                        Voir les partenaires
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Galerie</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-1">{{ \App\Models\Galerie::count() }}</p>
-                        <p class="text-xs text-green-600 mt-1 flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-                            Actif
-                        </p>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center shadow-lg shadow-pink-200">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                    </div>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-50">
-                    <a href="{{ route('galerie.index') }}" class="text-sm text-pink-600 hover:text-pink-700 font-medium flex items-center gap-1">
-                        Voir la galerie
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-sm font-medium text-gray-500">Actualités</p>
-                        <p class="text-3xl font-bold text-gray-900 mt-1">{{ \App\Models\actuality::count() }}</p>
-                        <p class="text-xs text-green-600 mt-1 flex items-center gap-1">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-                            Publié
-                        </p>
-                    </div>
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-200">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                        </svg>
-                    </div>
-                </div>
-                <div class="mt-4 pt-4 border-t border-gray-50">
-                    <a href="{{ route('actuality.index') }}" class="text-sm text-amber-600 hover:text-amber-700 font-medium flex items-center gap-1">
-                        Voir les actualités
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                @php $stats = \App\Http\Controllers\StatsController::summary(7); @endphp
-                <div class="flex items-center justify-between mb-6">
-                    <h3 class="text-lg font-bold text-gray-900">Visites du site</h3>
-                    <a href="{{ route('stats.index') }}" class="text-sm text-blue-600 hover:text-blue-700 font-medium flex items-center gap-1">
-                        Toutes les statistiques
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                    @foreach([
-                        ['Aujourd\'hui', $stats['visitsToday']],
-                        ['7 derniers jours', $stats['visits']],
-                        ['Pages vues (7 j)', $stats['pageViews']],
-                        ['Demandes d\'audit (7 j)', $stats['events']['audit_whatsapp'] ?? 0],
-                    ] as [$label, $value])
-                        <div class="p-3 rounded-xl bg-gray-50">
-                            <p class="text-xs text-gray-500">{{ $label }}</p>
-                            <p class="text-3xl font-bold text-gray-900 mt-1">{{ $value }}</p>
-                        </div>
-                    @endforeach
-                </div>
-                <div class="space-y-4">
-                    <div class="flex items-center gap-4 p-3 rounded-xl bg-gray-50 hover:bg-blue-50 transition-colors">
-                        <div class="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-                            <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <div class="flex-1">
-                            <p class="text-sm font-medium text-gray-900">Bienvenue sur le back-office TOP INFO</p>
-                            <p class="text-xs text-gray-500">Vous êtes connecté en tant que {{ Auth::user()->name }}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                <h3 class="text-lg font-bold text-gray-900 mb-4">Profil</h3>
-                <div class="text-center">
-                    <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-blue to-brand-blue-dark flex items-center justify-center text-white text-2xl font-bold mx-auto shadow-lg">
-                        {{ substr(Auth::user()->name, 0, 2) }}
-                    </div>
-                    <h4 class="mt-4 font-semibold text-gray-900">{{ Auth::user()->name }}</h4>
-                    <p class="text-sm text-gray-500">{{ Auth::user()->email }}</p>
-                    <div class="mt-4 pt-4 border-t border-gray-100">
-                        @if(Auth::user()->getRoleNames()->isNotEmpty())
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brand-blue-light text-brand-blue">
-                                {{ Auth::user()->getRoleNames()->implode(', ') }}
-                            </span>
-                        @endif
-                    </div>
-                    <div class="mt-4">
-                        <a href="{{ route('profile.edit') }}" class="inline-flex items-center gap-2 text-sm text-brand-blue hover:text-brand-blue-dark font-medium transition-colors">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                            </svg>
-                            Modifier le profil
+        {{-- Cartes de contenu --}}
+        <section class="dash-cards" data-adm-stagger aria-label="Contenus du site">
+            @foreach($cards as [$label, $count, $meta, $index, $create, $color, $icon])
+                <article class="dash-card dash-card--{{ $color }}">
+                    <a href="{{ route($index) }}" class="dash-card-link" aria-label="{{ $label }} : {{ $count }}"></a>
+                    <div class="dash-card-top">
+                        <span class="dash-card-ic">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $icons[$icon] !!}</svg>
+                        </span>
+                        <a href="{{ route($create) }}" class="dash-card-add" title="Ajouter" aria-label="Ajouter : {{ $label }}">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
                         </a>
                     </div>
+                    <p class="dash-card-label">{{ $label }}</p>
+                    <p class="dash-card-count" data-count="{{ $count }}">{{ $count }}</p>
+                    <p class="dash-card-meta">{{ $meta }}</p>
+                    <span class="dash-card-go" aria-hidden="true">Voir <i>→</i></span>
+                </article>
+            @endforeach
+        </section>
+
+        <div class="dash-row">
+            {{-- Visites --}}
+            <section class="dash-panel dash-visits" data-adm-reveal>
+                <header class="dash-panel-head">
+                    <div>
+                        <span class="dash-kicker">Fréquentation</span>
+                        <h3>Visites des 7 derniers jours</h3>
+                    </div>
+                    <a href="{{ route('stats.index') }}" class="dash-more">Toutes les statistiques <i>→</i></a>
+                </header>
+
+                <div class="dash-kpis">
+                    <div><small>Aujourd'hui</small><strong data-count="{{ $stats['visitsToday'] }}">{{ $stats['visitsToday'] }}</strong></div>
+                    <div><small>7 jours</small><strong data-count="{{ $stats['visits'] }}">{{ $stats['visits'] }}</strong></div>
+                    <div><small>Pages vues</small><strong data-count="{{ $stats['pageViews'] }}">{{ $stats['pageViews'] }}</strong></div>
+                    <div><small>Appels</small><strong data-count="{{ $calls }}">{{ $calls }}</strong></div>
+                    <div class="is-sfec"><small>Audits SFEC</small><strong data-count="{{ $audits }}">{{ $audits }}</strong></div>
                 </div>
-            </div>
+
+                @php
+                    $dashPoints = collect($stats['chart'])->map(fn ($d) => [
+                        'label'  => $d['date']->isSameDay($now) ? "Aujourd'hui" : ucfirst($d['date']->locale('fr')->translatedFormat('l d/m')),
+                        'short'  => $d['date']->isSameDay($now) ? 'Auj.' : ucfirst($d['date']->locale('fr')->translatedFormat('D')),
+                        'visits' => $d['visits'],
+                        'views'  => $d['views'],
+                    ])->values()->all();
+                @endphp
+                <ul class="st-keys dash-keys" aria-label="Légende">
+                    <li><i class="st-key st-key--area" style="--c: #2563EB"></i> Visites</li>
+                    <li><i class="st-key st-key--line" style="--c: #0E9FB2"></i> Pages vues</li>
+                </ul>
+                <x-adm.chart.area :points="$dashPoints" :height="170" id="dash-area" />
+            </section>
+
+            {{-- Appareils --}}
+            <section class="dash-panel dash-devices" data-adm-reveal>
+                <header class="dash-panel-head">
+                    <div>
+                        <span class="dash-kicker">Appareils · 7 jours</span>
+                        <h3>Sur quoi nous lit-on ?</h3>
+                    </div>
+                </header>
+                @php $dev = $stats['devices']->mapWithKeys(fn ($n, $k) => [ucfirst($k) => $n])->all(); @endphp
+                @if(empty($dev))
+                    <p class="st-empty">Pas encore de données.</p>
+                @else
+                    <x-adm.chart.donut :items="$dev" :colors="['Mobile' => '#2563EB', 'Ordinateur' => '#0E9FB2', 'Tablette' => '#8DB31A']"
+                        :center="round(($dev['Mobile'] ?? 0) / max(1, array_sum($dev)) * 100).' %'" caption="sur mobile" />
+                @endif
+            </section>
         </div>
     </div>
 </x-app-layout>

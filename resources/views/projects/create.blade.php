@@ -1,24 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center gap-4">
-            <a href="{{ route('projects.index') }}" class="text-gray-400 hover:text-gray-600 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-            </a>
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    {{ __('Nouveau projet') }}
-                </h2>
-                <p class="text-sm text-gray-500">Ajoutez un nouveau projet réalisé</p>
-            </div>
-        </div>
+        <x-adm.head title="Nouveau projet" subtitle="Ajoutez un nouveau projet réalisé" :back="route('projects.index')" />
     </x-slot>
 
-    <div class="py-8">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-xl border border-gray-100">
-                <form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" class="p-8">
+    <div class="adm-page adm-form-page">
+        <div class="adm-form-col">
+            <div class="adm-form-card">
+                <form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" class="adm-form" data-adm-form>
                     @csrf
 
                     <div class="space-y-6">
@@ -68,39 +56,18 @@
                             @enderror
                         </div>
 
-                        <div>
-                            <label for="image" class="block text-sm font-medium text-gray-700 mb-1.5">Image de couverture</label>
-                            <div class="mt-1 flex items-center gap-4">
-                                <label class="relative cursor-pointer bg-gray-50 hover:bg-gray-100 border-2 border-dashed border-gray-200 rounded-lg px-6 py-4 transition-colors">
-                                    <div class="flex items-center gap-3">
-                                        <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                        </svg>
-                                        <div>
-                                            <p class="text-sm font-medium text-gray-600">Cliquez pour ajouter une image</p>
-                                            <p class="text-xs text-gray-400">PNG, JPG (max. 2 Mo)</p>
-                                        </div>
-                                    </div>
-                                    <input type="file" name="image" id="image" accept="image/*" class="hidden" onchange="document.getElementById('image-preview').classList.remove('hidden'); document.getElementById('image-preview').src = window.URL.createObjectURL(this.files[0])">
-                                </label>
-                                <img id="image-preview" class="hidden w-20 h-16 rounded-lg object-cover border border-gray-200">
-                            </div>
-                            @error('image')
-                                <p class="mt-1.5 text-xs text-red-500">{{ $message }}</p>
-                            @enderror
-                        </div>
+                        <x-adm.upload name="image" label="Image du projet" accept="image/png,image/jpeg,image/webp,image/gif" optional="(optionnelle)" fit="cover" />
                     </div>
 
-                    <div class="flex items-center gap-3 mt-8 pt-6 border-t border-gray-100">
-                        <button type="submit"
-                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors inline-flex items-center gap-2">
+                    <div class="adm-form-foot">
+                        <button type="submit" class="adm-btn adm-btn--primary" data-adm-submit>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                             Créer le projet
                         </button>
                         <a href="{{ route('projects.index') }}"
-                            class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-100 transition-colors">
+                            class="adm-btn adm-btn--ghost">
                             Annuler
                         </a>
                     </div>
