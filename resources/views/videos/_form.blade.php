@@ -48,29 +48,7 @@
     </div>
 
     {{-- Fichier vidéo --}}
-    <div id="field-file" class="{{ $source === 'fichier' ? '' : 'hidden' }}">
-        <label class="block text-sm font-medium text-gray-700 mb-1.5">Fichier vidéo</label>
-        @if($video->file_path && $video->file_url)
-            <video src="{{ $video->file_url }}" controls preload="metadata" class="w-full rounded-lg mb-3"></video>
-            <p class="text-xs text-gray-400 mb-2">Choisissez un nouveau fichier uniquement pour remplacer la vidéo actuelle.</p>
-        @endif
-        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-dashed border-gray-200 rounded-xl hover:border-blue-300 transition-colors cursor-pointer" id="drop-zone">
-            <div class="space-y-2 text-center">
-                <svg class="mx-auto h-12 w-12 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                </svg>
-                <div class="text-sm text-gray-500">
-                    <label for="video_file" class="cursor-pointer text-blue-600 hover:text-blue-500 font-medium">Choisir une vidéo</label>
-                    <span> ou glisser-déposer</span>
-                </div>
-                <p class="text-xs text-gray-400" id="file-name">MP4 recommandé (aussi WEBM, MOV) — max 100 Mo</p>
-            </div>
-        </div>
-        <input type="file" name="video_file" id="video_file" accept="video/mp4,video/webm,video/quicktime" class="sr-only">
-        @error('video_file')
-            <p class="mt-1.5 text-xs text-red-500">{{ $message }}</p>
-        @enderror
-    </div>
+    <x-adm.upload name="video_file" label="Fichier vidéo" accept="video/mp4,video/webm,video/quicktime" :current="($video->file_path ? $video->file_url : null)" :max="100" hint="MP4 recommandé (aussi WEBM, MOV) — 100 Mo maximum" kind="video" fit="cover" id="field-file" class="{{ $source === 'fichier' ? '' : 'hidden' }}" />
 
     <div class="flex items-center gap-4">
         <div class="flex-1">
@@ -94,9 +72,6 @@
         const fieldFile = document.getElementById('field-file');
         const url = document.getElementById('url');
         const help = document.getElementById('url-help');
-        const input = document.getElementById('video_file');
-        const dropZone = document.getElementById('drop-zone');
-        const fileName = document.getElementById('file-name');
 
         const hints = {
             youtube: ['https://www.youtube.com/watch?v=...', 'Sur YouTube : bouton « Partager » sous la vidéo, puis « Copier ».'],
@@ -114,25 +89,5 @@
         }
         source.addEventListener('change', refresh);
         refresh();
-
-        function showName(file) {
-            const mo = (file.size / 1048576).toFixed(1);
-            fileName.textContent = file.name + ' — ' + mo + ' Mo' + (file.size > 100 * 1048576 ? ' (trop lourd : 100 Mo maximum)' : '');
-        }
-        dropZone.addEventListener('click', () => input.click());
-        input.addEventListener('change', () => input.files[0] && showName(input.files[0]));
-        dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('border-blue-400', 'bg-blue-50'); });
-        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-blue-400', 'bg-blue-50'));
-        dropZone.addEventListener('drop', e => {
-            e.preventDefault();
-            dropZone.classList.remove('border-blue-400', 'bg-blue-50');
-            const file = e.dataTransfer.files[0];
-            if (file) {
-                const dt = new DataTransfer();
-                dt.items.add(file);
-                input.files = dt.files;
-                showName(file);
-            }
-        });
     })();
 </script>

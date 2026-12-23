@@ -1,24 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex items-center gap-4">
-            <a href="{{ route('services.index') }}" class="text-gray-400 hover:text-gray-600 transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-            </a>
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    {{ __('Nouveau service') }}
-                </h2>
-                <p class="text-sm text-gray-500">Ajoutez un nouveau service à votre site</p>
-            </div>
-        </div>
+        <x-adm.head title="Nouveau service" subtitle="Ajoutez un nouveau service à votre site" :back="route('services.index')" />
     </x-slot>
 
-    <div class="py-8">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-xl border border-gray-100">
-                <form action="{{ route('services.store') }}" method="POST" enctype="multipart/form-data" class="p-8">
+    <div class="adm-page adm-form-page">
+        <div class="adm-form-col">
+            <div class="adm-form-card">
+                <form action="{{ route('services.store') }}" method="POST" enctype="multipart/form-data" class="adm-form" data-adm-form>
                     @csrf
 
                     <div class="space-y-6">
@@ -42,27 +30,18 @@
                             @enderror
                         </div>
 
-                        <div>
-                            <label for="icon" class="block text-sm font-medium text-gray-700 mb-1.5">Icône (image PNG/JPG/WEBP)</label>
-                            <input type="file" name="icon" id="icon" accept="image/*"
-                                class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm focus:border-blue-500 focus:ring-blue-500 transition-colors @error('icon') border-red-500 @enderror">
-                            <p class="mt-1.5 text-xs text-gray-400">Formats acceptés : PNG, JPG, WEBP — max 5 Mo.</p>
-                            @error('icon')
-                                <p class="mt-1.5 text-xs text-red-500">{{ $message }}</p>
-                            @enderror
-                        </div>
+                        <x-adm.upload name="icon" label="Icône" accept="image/png,image/jpeg,image/webp,image/gif" optional="(optionnelle)" />
                     </div>
 
-                    <div class="flex items-center gap-3 mt-8 pt-6 border-t border-gray-100">
-                        <button type="submit"
-                            class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors inline-flex items-center gap-2">
+                    <div class="adm-form-foot">
+                        <button type="submit" class="adm-btn adm-btn--primary" data-adm-submit>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                             Créer le service
                         </button>
                         <a href="{{ route('services.index') }}"
-                            class="px-6 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:text-gray-800 hover:bg-gray-100 transition-colors">
+                            class="adm-btn adm-btn--ghost">
                             Annuler
                         </a>
                     </div>

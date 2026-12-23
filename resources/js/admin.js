@@ -122,3 +122,71 @@ document.querySelectorAll('[data-adm-search]').forEach((input) => {
     }
   });
 })();
+
+/* Zones d'envoi : aperçu immédiat, glisser-déposer, contrôle du poids */
+document.querySelectorAll('[data-adm-drop]').forEach((drop) => {
+  const input = drop.querySelector('input[type="file"]');
+  const preview = drop.querySelector('[data-adm-preview]');
+  const title = drop.querySelector('[data-adm-drop-title]');
+  const meta = drop.querySelector('[data-adm-drop-meta]');
+  const or = drop.querySelector('.adm-drop-or');
+  const hint = meta.textContent;
+  const maxMo = parseFloat(drop.dataset.max || '5');
+  const isVideo = drop.dataset.kind === 'video';
+  let url = null;
+
+  const show = (file) => {
+    preview.querySelectorAll('img, video').forEach((el) => el.remove());
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(file);
+    const el = document.createElement(isVideo ? 'video' : 'img');
+    el.src = url;
+    if (isVideo) { el.muted = true; el.preload = 'metadata'; } else { el.alt = ''; }
+    preview.prepend(el);
+
+    const mo = file.size / 1048576;
+    const size = mo >= 1 ? `${mo.toFixed(1).replace('.', ',')} Mo` : `${Math.max(1, Math.round(file.size / 1024))} Ko`;
+    const tooBig = mo > maxMo;
+    drop.classList.add('has-file');
+    drop.classList.toggle('is-invalid', tooBig);
+    title.textContent = file.name;
+    if (or) or.textContent = 'Cliquez pour choisir un autre fichier';
+    meta.textContent = tooBig ? `${size} : trop lourd (${maxMo} Mo maximum). Choisissez un fichier plus léger.` : `${size} · prêt à être envoyé`;
+    meta.classList.toggle('is-error', tooBig);
+    input.setCustomValidity(tooBig ? `Fichier trop lourd : ${maxMo} Mo maximum.` : '');
+  };
+
+  input.addEventListener('change', () => {
+    if (input.files[0]) show(input.files[0]);
+    else { meta.textContent = hint; meta.classList.remove('is-error'); input.setCustomValidity(''); }
+  });
+  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'dragend'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('is-over')));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('is-over');
+    const file = e.dataTransfer.files[0];
+    if (!file) return;
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+    show(file);
+  });
+});
+
+/* Bouton d'envoi : « Enregistrement… » et pas de double clic */
+document.querySelectorAll('form[data-adm-form]').forEach((form) => {
+  form.addEventListener('submit', (e) => {
+    const btn = form.querySelector('[data-adm-submit]');
+    if (!btn) return;
+    if (btn.classList.contains('is-loading')) { e.preventDefault(); return; }
+    btn.classList.add('is-loading');
+    btn.setAttribute('aria-busy', 'true');
+    btn.innerHTML = '<span class="adm-spin" aria-hidden="true"></span><span>Enregistrement…</span>';
+  });
+});
+/* Retour arrière du navigateur : on rend le bouton de nouveau utilisable */
+window.addEventListener('pageshow', (e) => {
+  if (!e.persisted) return;
+  document.querySelectorAll('[data-adm-submit].is-loading').forEach((btn) => window.location.reload());
+});
