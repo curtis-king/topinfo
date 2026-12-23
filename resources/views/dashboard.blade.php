@@ -58,7 +58,7 @@
         <section class="dash-hello" data-adm-reveal>
             <div class="dash-hello-text">
                 <span class="dash-kicker">◆ Back-office TOP INFO</span>
-                <h1>{{ $hello }}, {{ $first }} 👋</h1>
+                <h1>{{ $hello }}, {{ $first }}</h1>
                 <p>Voici l'état du site aujourd'hui. Ajoutez un contenu en un clic :</p>
             </div>
             <div class="dash-quick">
