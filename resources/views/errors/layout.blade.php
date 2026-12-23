@@ -26,7 +26,7 @@
       -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
     }
     body::after {            /* lueur bleue */
-      content: ""; position: absolute; z-index: -1; left: 50%; top: 40%; width: 760px; height: 480px; transform: translate(-50%, -50%);
+      content: ""; position: absolute; z-index: -1; left: 50%; top: 40%; width: min(760px, 100vw); height: 480px; transform: translate(-50%, -50%);
       background: radial-gradient(ellipse at center, rgba(37,99,235,.32), transparent 65%); pointer-events: none;
     }
     .logo { display: inline-block; background: #fff; border-radius: 14px; padding: 6px 10px; margin-bottom: 1.5rem; transition: transform .18s; }
