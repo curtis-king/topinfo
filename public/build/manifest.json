@@ -4,7 +4,7 @@
     "name": "constellation"
   },
   "resources/css/admin.css": {
-    "file": "assets/admin-DEJzhl_0.css",
+    "file": "assets/admin-C7QxQ6Pm.css",
     "name": "admin",
     "names": [
       "admin.css"
@@ -13,7 +13,7 @@
     "isEntry": true
   },
   "resources/css/app.css": {
-    "file": "assets/app-DZrbcca4.css",
+    "file": "assets/app-DJ-NlO5v.css",
     "name": "app",
     "names": [
       "app.css"
@@ -46,6 +46,12 @@
       "site.css"
     ],
     "src": "resources/css/site.css",
+    "isEntry": true
+  },
+  "resources/js/admin.js": {
+    "file": "assets/admin-DywM4BXM.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
     "isEntry": true
   },
   "resources/js/app.js": {
