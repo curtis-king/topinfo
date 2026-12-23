@@ -79,6 +79,6 @@ class StatsTest extends TestCase
             ->assertSee('Statistiques du site')
             ->assertSee('Page SFEC');
 
-        $this->get(route('dashboard'))->assertOk()->assertSee('Visites du site');
+        $this->get(route('dashboard'))->assertOk()->assertSee('Visites des 7 derniers jours');
     }
 }
